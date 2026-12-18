@@ -182,6 +182,15 @@ section+section{border-top:1px solid var(--line)}
 /* 소개 */
 .about-lead{font-size:clamp(17px,2.6vw,21px); font-weight:600; line-height:1.6; max-width:36em}
 
+/* 사업단 구성원 */
+.members{margin-top:30px; background:var(--card); border-radius:var(--radius); padding:clamp(18px,3vw,26px)}
+.members-grid{grid-template-columns:1fr; margin-top:16px}
+@media (min-width:720px){ .members-grid{grid-template-columns:repeat(3,1fr)} }
+.member{background:var(--fill); border-radius:var(--radius-sm); padding:16px 18px}
+.member-role{font-size:12.5px; font-weight:800; color:var(--key)}
+.member-name{font-size:19px; font-weight:800; margin-top:4px}
+.member-org{font-size:13.5px; color:var(--quiet); margin-top:4px}
+
 /* 발전계획 표 */
 .plan{margin-top:38px; background:var(--card); border-radius:var(--radius); padding:clamp(18px,3vw,26px)}
 .subhead{display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:space-between; align-items:flex-end; margin-bottom:14px}
@@ -397,7 +406,7 @@ footer .bottom{margin-top:26px; padding-top:18px; border-top:1px solid var(--lin
   .grid.two{grid-template-columns:1fr 1fr !important}
   .arc-grid{grid-template-columns:1fr 1fr !important}
   .apply-grid{grid-template-columns:1.25fr .85fr !important}
-  .card,.prog,.plan,.greeting,.arc-item,.form,.side-card,.aud-card,.model-note,.en-block{border:1px solid #bbb; padding:12px 14px; break-inside:avoid}
+  .card,.prog,.plan,.greeting,.arc-item,.form,.side-card,.aud-card,.model-note,.en-block,.members,.member{border:1px solid #bbb; padding:12px 14px; break-inside:avoid}
   .table-scroll{overflow:visible}
   .plan-table{min-width:0; width:100%; table-layout:fixed; font-size:10.5px}
   .plan-table th,.plan-table td{padding:6px}
@@ -479,6 +488,8 @@ const SITE_DATA = {
     name: "통일교육 선도대학 사업단",
     org: "춘천교육대학교",
     director: "최윤정",
+    deputyDirector: "추병완",          // 부단장
+    researcher: "한은영",              // 전임 연구원
     siteUrl: "https://forjihyung-a11y.github.io/cnuepeace/",
     updated: "2026-12-18",       // 내용을 고친 날짜
     phone: "",                   // 예: "033-260-0000"  ← 모르면 "" 그대로
@@ -570,6 +581,16 @@ const SITE_DATA = {
       { no: "3", title: "디지털 체험", desc: "VR·영상과 온라인 학습여행으로 접하기 어려운 현장을 교실 안으로 가져옵니다." },
       { no: "4", title: "지역 협력", desc: "학교·기관·지역사회와 함께하는 통일교육 네트워크를 만듭니다." }
     ],
+    members: {
+      kicker: "사업단 구성원",
+      title: "사업단을 이끄는 사람들",
+      lead: "통일교육 선도대학 사업단의 운영을 맡은 구성원입니다.",
+      list: [
+        { role: "단장", name: "최윤정", org: "춘천교육대학교 윤리교육과 교수" },
+        { role: "부단장", name: "추병완", org: "춘천교육대학교 윤리교육과 교수" },
+        { role: "전임 연구원", name: "한은영", org: "" }
+      ]
+    },
     plan: {
       kicker: "발전 계획",
       title: "1~4단계, 그리고 계속 지정·고도화",
@@ -597,7 +618,7 @@ const SITE_DATA = {
     title: "인사말",
     quote: "통일은 어느 날 갑자기 오는 것이 아니라, 오늘 교실에서 다른 사람의 이야기를 끝까지 들어 주는 아이들 안에서 조금씩 자랍니다. 사업단은 그 자라남을 돕는 자료와 사람을 만들겠습니다.",
     name: "최윤정",
-    role: "통일교육 선도대학 춘천교대 사업단 단장"
+    role: "통일교육 선도대학 춘천교대 사업단 단장 · 춘천교육대학교 윤리교육과 교수"
   },
 
   /* ── 7. 프로그램 (항목을 추가·삭제하면 신청 폼의 선택지도 바뀝니다) ── */
@@ -902,6 +923,28 @@ function renderAbout() {
       "</div>";
   }
 
+  const M = A.members;
+  const membersHtml = (M && M.list && M.list.length)
+    ? '<div class="members" id="members">' +
+        '<div class="subhead">' +
+          '<div>' +
+            '<div class="kicker">' + esc(M.kicker || "사업단 구성원") + "</div>" +
+            '<h3>' + esc(M.title || "사업단 구성원") + "</h3>" +
+            (has(M.lead) ? '<p>' + esc(M.lead) + "</p>" : "") +
+          "</div>" +
+        "</div>" +
+        '<div class="grid members-grid">' +
+          M.list.map((m) =>
+            '<article class="member">' +
+              '<div class="member-role">' + esc(m.role) + "</div>" +
+              '<div class="member-name">' + esc(m.name) + "</div>" +
+              (has(m.org) ? '<div class="member-org">' + esc(m.org) + "</div>" : "") +
+            "</article>"
+          ).join("") +
+        "</div>" +
+      "</div>"
+    : "";
+
   const enHtml = (A.en && has(A.en.text))
     ? '<div class="en-block" id="en" lang="en">' +
         '<div class="label">' + esc(A.en.label || "ENGLISH") + "</div>" +
@@ -925,7 +968,7 @@ function renderAbout() {
         "</div>"
       ).join("") +
     "</div>" +
-    planHtml + enHtml +
+    membersHtml + planHtml + enHtml +
   "</div>";
 }
 
@@ -1333,6 +1376,8 @@ function renderFooter() {
         "<h4>" + esc(S.name) + "</h4>" +
         "<ul>" +
           "<li>단장 " + esc(S.director) + "</li>" +
+          (has(S.deputyDirector) ? "<li>부단장 " + esc(S.deputyDirector) + "</li>" : "") +
+          (has(S.researcher) ? "<li>전임 연구원 " + esc(S.researcher) + "</li>" : "") +
           "<li>" + esc(S.org) + "</li>" +
           (has(S.updated) ? "<li>최근 수정 " + esc(S.updated) + "</li>" : "") +
         "</ul>" +

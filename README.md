@@ -34,13 +34,14 @@
 
 | 바꾸고 싶은 것 | `SITE_DATA` 안 찾을 곳 | 고칠 값 |
 |---|---|---|
-| 사업단 이름·단장·최근 수정 날짜 | `site` | `name`, `director`, `org`, `updated` |
+| 사업단 이름·단장·최근 수정 날짜 | `site` | `name`, `director`, `deputyDirector`, `researcher`, `org`, `updated` |
 | 전화·이메일·주소 (바닥글 문의) | `site` | `phone`, `email`, `address` |
 | **메일 접수 버튼이 열 주소** | `site` | `email` (여기에 주소를 넣으면 `메일로 접수하기`가 그 주소로 연결됩니다) |
 | 첫 화면 문구·버튼 | `hero` | `eyebrow`, `title`, `titleSub`, `subtitle`, `lead`, `ctas` |
 | 상단 메뉴 | `nav` | `id`는 섹션 id 그대로 두고 `label`만 바꾸면 됩니다 |
 | 대상별 4카드 (예비교사/현장교사/강원·접경/유학생·시민) | `audience.cards` | `title`, `sub`, `desc`, `links` |
 | 1~4단계·계속 지정 발전계획 표 | `about.plan.rows` | `stage`, `name`, `year`, `goal`, `kpi`, `current`, `tbd` |
+| **사업단 구성원 (단장·부단장·전임 연구원)** | `about.members` | `kicker`, `title`, `lead`, `list` (`role`, `name`, `org`) |
 | 영문 소개 1단락 | `about.en` | `text` |
 | 단장 인사 | `greeting` | `quote`, `name`, `role` |
 | 프로그램 (신청 폼 선택지도 자동 반영) | `programs.items` | `kind`, `title`, `action`, `meta` |
