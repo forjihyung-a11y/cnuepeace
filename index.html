@@ -3,29 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>통일교육 선도대학 사업단</title>
+<title>통일교육 선도대학 사업단 · 춘천교육대학교</title>
 
 <!--
 ════════════════════════════════════════════════════════════════
-  통일교육 선도대학 사업단 홈페이지 (초안 v1)
+  통일교육 선도대학 사업단 홈페이지 (v2 · 연구원 친화형)
 ════════════════════════════════════════════════════════════════
-  · 이 파일 하나에 구조(HTML)·디자인(CSS)·동작(JS)이 모두 들어 있습니다.
-    다른 도구(클로드, 키링 등)에 그대로 넘겨 고치기 쉽도록 외부 파일·외부
-    이미지·외부 스크립트를 하나도 쓰지 않았습니다. 파일만 복사하면 어디서든
-    그대로 열립니다.
-  · 고칠 때 보는 순서
-      1) 아래 :root 안의 색·글꼴 변수  → 사이트 전체 색이 바뀝니다
-      2) <main> 안의 <section id="...">  → 섹션 하나가 한 덩어리입니다
-         about(사업 소개) / greeting(단장 인사) / programs(프로그램)
-         vr(VR·영상) / news(소식) / survey(설문) / apply(신청)
-      3) 각 섹션의 [수정] 표시가 있는 곳 → 실제 값으로 바꾸세요
-  · 아직 비어 있는 값은 화면에서 점선 밑줄로 표시됩니다(.tbd).
-    실제 연락처·주소·링크를 받으면 그 부분만 바꾸면 됩니다.
+  · 파일 하나에 구조(HTML)·디자인(CSS)·내용(SITE_DATA)·동작(JS)이 모두
+    들어 있습니다. 외부 파일·외부 이미지·외부 스크립트를 하나도 쓰지
+    않아서 파일만 복사하면 어디서든 그대로 열립니다.
+  · [연구원이 고칠 곳] 은 딱 한 군데, <script> 맨 위의 SITE_DATA 하나입니다.
+    HTML 태그를 건드리지 말고, SITE_DATA 안의 값만 바꾸거나
+    { ... } 한 덩어리를 복사해 추가·삭제하면 화면·상단 메뉴·아카이브가
+    저절로 바뀝니다.
+  · 자세한 3분 가이드와 복붙용 템플릿: 같은 폴더의 README.md
+  · 아직 비어 있는 값("")은 화면에서 점선 밑줄(.tbd)로 표시되고,
+    확인 전 예시 항목(tbd: true)에는 '예시 · 확인 필요' 배지가 붙습니다.
 ════════════════════════════════════════════════════════════════
 -->
 
 <meta name="theme-color" content="#12314f">
-<meta name="description" content="춘천교육대학교 통일교육 선도대학 사업단 — 평화·통일·민주시민 교육의 자료와 체험, 연수 신청을 한곳에서.">
+<meta name="description" content="춘천교육대학교 통일교육 선도대학 사업단 — 평화·통일·민주시민 교육의 자료와 체험, 연수 신청, 사업 기록 아카이브를 한곳에서.">
 
 <style>
 /* ── 1. 색·글꼴 변수 ─────────────────────────────────────────── */
@@ -58,6 +56,7 @@
 
 /* ── 2. 기본 ────────────────────────────────────────────────── */
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--paper); color:var(--ink);
@@ -80,7 +79,7 @@ button{font:inherit; color:inherit; cursor:pointer}
   backdrop-filter:saturate(160%) blur(14px);
   border-bottom:1px solid var(--line);
 }
-.top .wrap{display:flex; align-items:center; gap:16px; height:58px}
+.top .wrap{display:flex; align-items:center; gap:12px; height:58px}
 .brand{display:flex; align-items:center; gap:9px; font-weight:700; font-size:15px; white-space:nowrap}
 .brand .mark{
   width:26px; height:26px; border-radius:9px; flex:none;
@@ -93,15 +92,23 @@ button{font:inherit; color:inherit; cursor:pointer}
   transform:rotate(-45deg);
 }
 .tabs{
-  display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; min-width:0; margin-left:auto;
+  display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; min-width:0; margin-left:auto;
 }
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{
-  padding:7px 12px; border-radius:999px; font-size:13.5px; font-weight:600;
+  display:inline-flex; align-items:center; min-height:38px;
+  padding:0 11px; border-radius:999px; font-size:13.5px; font-weight:600;
   color:var(--quiet); white-space:nowrap;
 }
 .tabs a:hover{background:var(--fill); color:var(--ink)}
 .tabs a.on{background:var(--key); color:var(--on-key)}
+.print-btn{
+  flex:none; min-height:38px; padding:0 12px; border-radius:999px;
+  border:1px solid var(--line); background:transparent;
+  font-size:12.5px; font-weight:700; color:var(--quiet); white-space:nowrap;
+}
+.print-btn:hover{background:var(--fill); color:var(--ink)}
+@media (max-width:520px){ .brand{font-size:13.5px} .brand .mark{width:22px; height:22px} }
 
 /* ── 4. 첫 화면 ─────────────────────────────────────────────── */
 .hero{
@@ -126,8 +133,8 @@ button{font:inherit; color:inherit; cursor:pointer}
 .hero h1{
   margin:18px 0 14px; font-size:clamp(30px,7vw,50px); font-weight:800; letter-spacing:-.035em;
 }
-.hero h1 .thin{display:block; font-weight:400; font-size:.52em; letter-spacing:-.01em; color:rgb(255 255 255 / .72); margin-top:10px}
-.hero .lead{max-width:34em; color:rgb(255 255 255 / .84); font-size:16px}
+.hero h1 .thin{display:block; font-weight:400; font-size:.44em; letter-spacing:-.01em; color:rgb(255 255 255 / .78); margin-top:12px; line-height:1.45}
+.hero .lead{max-width:36em; color:rgb(255 255 255 / .84); font-size:16px}
 .cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:7px;
@@ -161,9 +168,49 @@ section+section{border-top:1px solid var(--line)}
   background:var(--fill); color:var(--key); font-size:13px; font-weight:800; margin-bottom:12px;
 }
 
+/* 대상별 4카드 */
+.aud-card{background:var(--card); border-radius:var(--radius); padding:22px; display:flex; flex-direction:column; gap:8px}
+.aud-top{display:flex; align-items:center; gap:8px; margin-bottom:2px}
+.aud-top .num{margin-bottom:0}
+.aud-card h3{font-size:18px; font-weight:800}
+.aud-sub{font-size:12.5px; font-weight:700; color:var(--key)}
+.aud-card p{color:var(--quiet); font-size:14px; flex:1}
+.aud-links{display:flex; flex-wrap:wrap; gap:6px 12px; margin-top:4px}
+.aud-links a{font-size:13px; font-weight:700; color:var(--key)}
+.aud-cta{margin-top:8px; min-height:42px; padding:0 14px; font-size:13.5px}
+
 /* 소개 */
-.about-lead{font-size:clamp(17px,2.6vw,21px); font-weight:600; line-height:1.6; max-width:34em}
-.about-lead em{font-style:normal; color:var(--key)}
+.about-lead{font-size:clamp(17px,2.6vw,21px); font-weight:600; line-height:1.6; max-width:36em}
+
+/* 발전계획 표 */
+.plan{margin-top:38px; background:var(--card); border-radius:var(--radius); padding:clamp(18px,3vw,26px)}
+.subhead{display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:space-between; align-items:flex-end; margin-bottom:14px}
+.subhead h3{font-size:clamp(17px,3vw,21px); font-weight:800; margin-top:4px}
+.subhead p{color:var(--quiet); font-size:13.5px; margin-top:6px; max-width:40em}
+.now-chip{flex:none; font-size:12.5px; font-weight:700; color:var(--ok); background:color-mix(in srgb,var(--ok) 12%, transparent); padding:5px 11px; border-radius:999px; white-space:nowrap}
+.table-scroll{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius-sm)}
+.plan-table{border-collapse:collapse; width:100%; min-width:680px; font-size:13.5px}
+.plan-table th,.plan-table td{padding:11px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.plan-table thead th{background:var(--fill); font-size:12.5px; color:var(--quiet); white-space:nowrap}
+.plan-table tbody tr:last-child th,.plan-table tbody tr:last-child td{border-bottom:0}
+.plan-table tbody th{width:190px}
+.plan-table .stage{display:block; font-size:13.5px; font-weight:800; color:var(--ink)}
+.plan-table tr.is-current{background:color-mix(in srgb, var(--key) 7%, transparent)}
+.plan-table tr.is-current th{box-shadow:inset 3px 0 0 var(--key)}
+.plan-table tbody tr:last-child{background:color-mix(in srgb, var(--warm) 7%, transparent)}
+.plan-table tbody tr:last-child .stage{color:var(--warm)}
+.plan-note{margin-top:10px; color:var(--quiet); font-size:12.5px}
+
+/* 배지 · 칩 */
+.badge{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; vertical-align:middle; white-space:nowrap}
+.badge.tbd-badge{color:var(--warm); background:color-mix(in srgb, var(--warm) 12%, transparent); border:1px dashed color-mix(in srgb, var(--warm) 45%, transparent)}
+.chip{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--key); color:var(--on-key); margin-left:6px; vertical-align:middle}
+
+/* 영문 소개 */
+.en-block{margin-top:30px; background:var(--card); border-radius:var(--radius); padding:clamp(18px,3vw,26px); border-left:3px solid var(--key)}
+.en-block .label{font-size:11.5px; font-weight:800; letter-spacing:.08em; color:var(--key)}
+.en-block h3{font-size:17px; font-weight:800; margin-top:4px}
+.en-block p{margin-top:8px; color:var(--quiet); font-size:14px; line-height:1.7; max-width:54em}
 
 /* 인사 */
 .greeting{background:var(--card); border-radius:var(--radius); padding:clamp(22px,4vw,38px)}
@@ -191,41 +238,49 @@ section+section{border-top:1px solid var(--line)}
 .prog .go:active{transform:scale(.97)}
 @media (max-width:560px){ .prog{flex-direction:column; gap:12px} .prog .go{align-self:flex-start} }
 
-/* VR */
-.vr-card{position:relative; overflow:hidden; background:var(--card); border-radius:var(--radius); padding:0}
-.vr-card .thumb{
-  height:132px; display:grid; place-items:center; color:#fff;
-  background:linear-gradient(150deg,#1B4B6E,#12314F);
-  position:relative;
-}
-.vr-card .thumb::after{
-  content:""; position:absolute; inset:0;
-  background-image:radial-gradient(rgb(255 255 255 / .22) 1px, transparent 1px);
-  background-size:26px 26px;
-}
-.vr-card .play{
-  position:relative; z-index:1; width:44px; height:44px; border-radius:50%;
-  background:rgb(255 255 255 / .16); display:grid; place-items:center;
-  border:1px solid rgb(255 255 255 / .35);
-}
-.vr-card .play::after{
-  content:""; width:0; height:0; margin-left:3px;
-  border-left:11px solid #fff; border-top:7px solid transparent; border-bottom:7px solid transparent;
-}
-.vr-card .txt{padding:16px 18px 20px}
-.vr-card h3{font-size:15.5px; font-weight:700}
-.vr-card p{color:var(--quiet); font-size:13.5px; margin-top:6px}
+/* 확산 패키지형 자료 나눔 */
+.model-note{background:var(--card); border-radius:var(--radius); padding:18px 22px; border-left:3px solid var(--warm)}
+.model-note strong{font-size:14.5px}
+.model-note p{color:var(--quiet); font-size:13.5px; margin-top:6px; max-width:54em}
+.pkg{display:flex; flex-direction:column}
+.pkg-head{display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap}
+.pkg-head .num{margin-bottom:0; flex:none}
+.pkg-head h3{flex:1; min-width:0}
+.pkg-sum{margin-top:2px}
+.pkg-lines{margin:12px 0 0; padding:0; display:grid; gap:6px}
+.pkg-lines>div{display:grid; grid-template-columns:52px 1fr; gap:8px; font-size:13.5px}
+.pkg-lines dt{font-weight:700; color:var(--key)}
+.pkg-lines dd{margin:0; color:var(--quiet)}
+.pkg-foot{margin-top:auto; padding-top:12px; font-size:13px}
+.pkg-link{font-weight:700; color:var(--key)}
 
-/* 소식 */
-.news{background:var(--card); border-radius:var(--radius); overflow:hidden}
-.news li+li{border-top:1px solid var(--line)}
-.news a{display:flex; gap:16px; padding:16px 22px; align-items:baseline}
-.news .date{flex:none; width:76px; color:var(--quiet); font-size:13px; font-variant-numeric:tabular-nums}
-.news .t{font-size:14.5px; font-weight:600}
-.news .tag{display:inline-block; margin-left:8px; font-size:12px; font-weight:700; color:var(--warm)}
+/* 아카이브 */
+.arc-notice{font-size:13px; color:var(--quiet); background:var(--fill); border-radius:var(--radius-sm); padding:10px 14px; margin-bottom:14px}
+.archive-bar{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.arc-tab{
+  border:1px solid var(--line); background:var(--card); color:var(--quiet);
+  border-radius:999px; padding:0 14px; min-height:44px; font-size:13.5px; font-weight:700;
+}
+.arc-tab span{font-weight:800; opacity:.7; margin-left:3px}
+.arc-tab.on{background:var(--key); border-color:var(--key); color:var(--on-key)}
+.arc-grid{display:grid; gap:12px}
+@media (min-width:760px){ .arc-grid{grid-template-columns:1fr 1fr} }
+.arc-item{background:var(--card); border-radius:var(--radius); padding:18px 20px; display:flex; flex-direction:column; gap:6px}
+.arc-top{display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+.arc-date{font-size:12.5px; color:var(--quiet); font-variant-numeric:tabular-nums; font-weight:600}
+.arc-type{font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--fill); color:var(--key)}
+.arc-type.type-video{color:#fff; background:linear-gradient(150deg,#1B4B6E,#12314F)}
+.arc-type.type-notice{color:var(--warm); background:color-mix(in srgb,var(--warm) 12%, transparent)}
+.arc-type.type-video::before{content:"▶ "; font-size:8px; vertical-align:1px}
+.arc-tag{font-size:12px; font-weight:700; color:var(--quiet)}
+.arc-item h3{font-size:15.5px; font-weight:700; margin-top:2px}
+.arc-item p{color:var(--quiet); font-size:13.5px}
+.arc-meta{display:flex; flex-wrap:wrap; gap:4px 12px; color:var(--faint); font-size:12.5px}
+.arc-link{font-size:13px; font-weight:700; color:var(--key); margin-top:2px}
+.arc-empty{color:var(--quiet); font-size:14px; padding:20px 0}
 
 /* 설문 */
-.survey{display:flex; gap:16px; align-items:flex-start; background:var(--card); border-radius:var(--radius); padding:20px 22px}
+.survey{display:flex; gap:16px; align-items:center; background:var(--card); border-radius:var(--radius); padding:20px 22px; flex-wrap:wrap}
 .survey .body{flex:1; min-width:0}
 .survey h3{font-size:15.5px; font-weight:700}
 .survey p{color:var(--quiet); font-size:13.5px; margin-top:6px}
@@ -236,6 +291,8 @@ section+section{border-top:1px solid var(--line)}
 .survey .state.done{color:var(--quiet); background:var(--fill)}
 
 /* 신청 폼 */
+.apply-grid{display:grid; gap:16px}
+@media (min-width:900px){ .apply-grid{grid-template-columns:1.25fr .85fr; align-items:start} }
 .form{background:var(--card); border-radius:var(--radius); padding:clamp(20px,4vw,30px)}
 .field{margin-bottom:16px}
 .field label{display:block; font-size:13.5px; font-weight:700; margin-bottom:7px}
@@ -268,9 +325,20 @@ section+section{border-top:1px solid var(--line)}
 .form .submit{width:100%; min-height:52px; font-size:16px}
 .form .note{margin-top:14px; color:var(--quiet); font-size:12.5px}
 
-/* 접수 완료 */
+.apply-side{display:grid; gap:14px}
+.side-card{background:var(--card); border-radius:var(--radius); padding:20px 22px}
+.side-card h3{font-size:16px; font-weight:800}
+.side-card h4{font-size:13px; font-weight:800; margin:0 0 4px; color:var(--ink)}
+.side-card p{color:var(--quiet); font-size:13.5px; margin-top:8px}
+.side-card .reply-main{color:var(--ink); font-weight:700; font-size:15px; margin-top:10px}
+.dl-list{display:grid; gap:8px; margin-top:12px}
+.dl-list .btn{justify-content:flex-start; width:100%; min-height:46px; font-size:14px; padding:0 16px; text-align:left}
+.side-card .mail-btn{width:100%; margin-top:10px}
+.missing{display:block; margin-top:10px; font-size:12.5px; color:var(--warm)}
+
+/* 접수 확인 패널 */
 .done-panel{
-  display:none; background:var(--card); border-radius:var(--radius); padding:26px;
+  display:none; background:var(--card); border-radius:var(--radius); padding:26px; margin-top:16px;
 }
 .done-panel.show{display:block}
 .done-panel .tick{
@@ -281,8 +349,16 @@ section+section{border-top:1px solid var(--line)}
   content:""; width:16px; height:8px; border-left:2.5px solid var(--ok); border-bottom:2.5px solid var(--ok);
   transform:rotate(-45deg) translate(1px,-2px);
 }
+.done-panel.error .tick{background:color-mix(in srgb, var(--warm) 14%, transparent)}
+.done-panel.error .tick::after{
+  border:0; width:14px; height:14px; transform:none;
+  background:
+    linear-gradient(45deg, transparent 45%, var(--warm) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--warm) 45% 55%, transparent 55%);
+}
 .done-panel h3{font-size:18px; font-weight:800}
 .done-panel p{color:var(--quiet); font-size:14px; margin-top:8px}
+.done-panel .cta{margin-top:16px}
 
 /* 아직 확정되지 않은 값 */
 .tbd{border-bottom:1.5px dashed var(--faint); color:var(--faint)}
@@ -299,443 +375,1045 @@ footer li{margin:3px 0}
 footer .bottom{margin-top:26px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--faint)}
 
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+
+/* ── 7. 인쇄 · PDF 저장 ─────────────────────────────────────── */
+@media print{
+  body{background:#fff; color:#000}
+  .top,.hero .cta,.arc-tab,.aud-cta,.prog .go,.dl-list,.mail-btn,.missing{display:none !important}
+  .hero{background:none !important; color:#000; border-bottom:1px solid #999}
+  .hero::after{display:none}
+  .hero .eyebrow{color:#333; background:#eee}
+  .hero .lead{color:#222}
+  .hero h1 .thin{color:#444}
+  section{padding:20px 0}
+  section+section{border-color:#bbb}
+  .card,.prog,.plan,.greeting,.arc-item,.form,.side-card,.aud-card,.model-note,.en-block{border:1px solid #bbb; break-inside:avoid}
+  a{text-decoration:underline}
+  .tbd{border-bottom:1px dashed #888; color:#555}
+  .arc-item[hidden]{display:flex !important}
+}
 </style>
 </head>
 <body id="top">
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>통일교육 선도대학 사업단</a>
-    <nav class="tabs" aria-label="차례">
-      <a href="#about">사업 소개</a>
-      <a href="#greeting">단장 인사</a>
-      <a href="#programs">프로그램</a>
-      <a href="#materials">자료 나눔</a>
-      <a href="#vr">VR·영상</a>
-      <a href="#news">소식</a>
-      <a href="#survey">설문</a>
-      <a href="#apply">신청</a>
-    </nav>
+    <a class="brand" href="#top"></a>
+    <nav class="tabs" id="nav" aria-label="차례"></nav>
+    <button class="print-btn" type="button" data-print aria-label="인쇄 또는 PDF로 저장">인쇄·PDF</button>
   </div>
 </header>
 
 <main>
 
-  <!-- ══ 첫 화면 ═════════════════════════════════════════════ -->
+  <!-- ══ 첫 화면 (Hero) ═══════════════════════════════════════ -->
   <section class="hero" aria-label="소개">
-    <div class="wrap">
-      <span class="eyebrow">춘천교육대학교 · 통일교육 선도대학 사업단</span>
-      <h1>
-        교실에서 만든 평화·통일 교육,<br>이제 학교 밖으로
-        <span class="thin">3·4년차 확산 사업 — 자료와 프로그램을 함께 쓰도록 나눕니다</span>
-      </h1>
-      <p class="lead">
-        사업단은 지난 2년 동안 만든 교육과정·연수·디지털 체험 콘텐츠를
-        다른 학교와 교육기관에 열어 드립니다. 통일교육에 관심 있는
-        시민·지자체·공공기관도 같은 자료를 가져가 쓸 수 있습니다.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#apply">자료 요청·프로그램 신청</a>
-        <a class="btn ghost" href="#vr">VR 체험 둘러보기</a>
-      </div>
-    </div>
+    <div class="wrap" id="heroWrap"></div>
   </section>
 
-  <!-- ══ 사업 소개 ═══════════════════════════════════════════ -->
-  <section id="about">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">사업 소개</div>
-        <h2>통일교육의 오늘을 만드는 네 가지 일</h2>
-      </div>
+  <!-- ══ 대상별 4카드 ═════════════════════════════════════════ -->
+  <section id="audience" aria-label="대상별 안내"></section>
 
-      <p class="about-lead">
-        통일교육은 북을 아는 일이기 전에, <em>서로 다른 사람이 함께 살아가는 법</em>을 배우는
-        일이라고 생각합니다. 사업단은 그 배움이 교실에서 실제로 일어나도록
-        교육과정·연수·체험·네트워크를 함께 만듭니다.
-      </p>
-
-      <div class="grid four" style="margin-top:30px">
-        <div class="card">
-          <span class="num">1</span>
-          <h3>교육과정 개발</h3>
-          <p>평화·통일·민주시민 교육을 담은 수업 자료와 교육과정을 개발합니다.</p>
-        </div>
-        <div class="card">
-          <span class="num">2</span>
-          <h3>교사 연수</h3>
-          <p>현장 교사와 예비 교사를 위한 연수와 워크숍을 운영합니다.</p>
-        </div>
-        <div class="card">
-          <span class="num">3</span>
-          <h3>디지털 체험</h3>
-          <p>VR·영상으로 접하기 어려운 현장을 교실 안으로 가져옵니다.</p>
-        </div>
-        <div class="card">
-          <span class="num">4</span>
-          <h3>지역 협력</h3>
-          <p>학교·기관·지역사회와 함께하는 통일교육 네트워크를 만듭니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ══ 사업 소개 · 발전계획 표 · 영문 소개 ═════════════════ -->
+  <section id="about" aria-label="사업 소개"></section>
 
   <!-- ══ 단장 인사 ═══════════════════════════════════════════ -->
-  <section id="greeting">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">단장 인사</div>
-        <h2>인사말</h2>
-      </div>
-      <!-- 수정: 아래 인사말은 초안입니다. 단장님 문장으로 바꿔 주세요. -->
-      <div class="greeting">
-        <blockquote>
-          통일은 어느 날 갑자기 오는 것이 아니라, 오늘 교실에서 다른 사람의 이야기를
-          끝까지 들어 주는 아이들 안에서 조금씩 자랍니다. 사업단은 그 자라남을
-          돕는 자료와 사람을 만들겠습니다.
-        </blockquote>
-        <div class="who">
-          <span class="name">최윤정</span>
-          <span class="role">통일교육 선도대학 춘천교대 사업단 단장</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="greeting" aria-label="단장 인사"></section>
 
-  <!-- ══ 프로그램 ═══════════════════════════════════════════ -->
-  <section id="programs">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">프로그램</div>
-        <h2>지금 신청할 수 있는 것</h2>
-        <p>대상과 일정을 보고 바로 신청하실 수 있습니다. 학교 단위 신청도 받습니다.</p>
-      </div>
+  <!-- ══ 프로그램 ════════════════════════════════════════════ -->
+  <section id="programs" aria-label="프로그램"></section>
 
-      <div class="grid" style="gap:12px">
-        <!-- 수정: 기간·대상은 실제 일정으로 바꿔 주세요 -->
-        <div class="prog">
-          <div class="body">
-            <span class="kind">교사 연수</span>
-            <h3>평화·통일 교육 교사 연수 (기본 과정)</h3>
-            <div class="meta">
-              <span>대상 초·중등 교사</span><span class="tbd">일정 입력</span><span>정원 <span class="tbd">00</span>명</span>
-            </div>
-          </div>
-          <button class="go" type="button" data-apply="평화·통일 교육 교사 연수 (기본 과정)">신청</button>
-        </div>
+  <!-- ══ 확산 패키지형 자료 나눔 ══════════════════════════════ -->
+  <section id="materials" aria-label="자료 나눔"></section>
 
-        <div class="prog">
-          <div class="body">
-            <span class="kind">수업 자료</span>
-            <h3>민주시민교육 수업 자료 배포</h3>
-            <div class="meta">
-              <span>대상 초·중·고</span><span>내려받기 무료</span>
-            </div>
-          </div>
-          <button class="go" type="button" data-apply="민주시민교육 수업 자료 배포">받기</button>
-        </div>
+  <!-- ══ 누적 아카이브 (사업기록 · 영상/VR · 공지) ═══════════ -->
+  <section id="archive" aria-label="사업 기록"></section>
 
-        <div class="prog">
-          <div class="body">
-            <span class="kind">학생 프로그램</span>
-            <h3>찾아가는 평화·통일 교실</h3>
-            <div class="meta">
-              <span>대상 초·중·고 학급</span><span class="tbd">일정 입력</span><span>학교 단위 신청</span>
-            </div>
-          </div>
-          <button class="go" type="button" data-apply="찾아가는 평화·통일 교실">신청</button>
-        </div>
+  <!-- ══ 설문 ════════════════════════════════════════════════ -->
+  <section id="survey" aria-label="설문"></section>
 
-        <div class="prog">
-          <div class="body">
-            <span class="kind">연수</span>
-            <h3>예비 교사를 위한 통일교육 워크숍</h3>
-            <div class="meta">
-              <span>대상 교육대학 재학생</span><span class="tbd">일정 입력</span>
-            </div>
-          </div>
-          <button class="go" type="button" data-apply="예비 교사를 위한 통일교육 워크숍">신청</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ 자료 나눔 ⓐ═══════════════════════════════════════ -->
-  <section id="materials">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">자료 나눔</div>
-        <h2>가져가서 바로 쓰실 수 있는 것</h2>
-        <p>다른 학교와 기관이 다시 쓰실 수 있도록 지난 2년의 결과물을 열어 둡니다. 내려받기 주소는 준비되는 대로 이 자리에 연결합니다.</p>
-      </div>
-
-      <div class="grid four" style="gap:12px">
-        <!-- 수정: 내려받기 주소가 생기면 <span class="tbd"> 아래를 <a href="파일주소">내려받기</a>로 바꿔 주세요. -->
-        <div class="card">
-          <span class="num">1</span>
-          <h3>수업 자료실</h3>
-          <p>평화·통일·민주시민 교육 수업 지도안과 활동지. 학년대별로 묶어 두었습니다.</p>
-          <p><span class="tbd">내려받기 주소 입력</span></p>
-        </div>
-        <div class="card">
-          <span class="num">2</span>
-          <h3>연수 교재</h3>
-          <p>교사 연수와 예비 교사 워크숍에 쓴 교재와 강의 자료입니다.</p>
-          <p><span class="tbd">내려받기 주소 입력</span></p>
-        </div>
-        <div class="card">
-          <span class="num">3</span>
-          <h3>VR·영상 자료</h3>
-          <p>수업에 바로 틀 수 있는 360도 현장과 영상 파일입니다.</p>
-          <p><a href="#vr">VR·영상 보기</a></p>
-        </div>
-        <div class="card">
-          <span class="num">4</span>
-          <h3>프로그램 공유</h3>
-          <p>찾아가는 교실·연수 같은 프로그램을 다른 기관이 함께 열 수 있도록 운영 안내를 드립니다.</p>
-          <p><a href="#apply">운영 문의하기</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ VR·영상 체험 ══════════════════════════════════════ -->
-  <section id="vr">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">VR · 영상</div>
-        <h2>교실에서 걸어 들어가는 현장</h2>
-        <p>머리카락 한 올까지 재현한 360도 현장과 수업에 바로 틀 수 있는 영상 자료입니다.</p>
-      </div>
-
-      <div class="grid four">
-        <!-- 수정: 실제 체험 링크가 생기면 카드에 <a>를 걸어 주세요 -->
-        <div class="vr-card">
-          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
-          <div class="txt"><h3>평화의 길 VR</h3><p>판문점과 비무장지대를 360도로 걷습니다.</p></div>
-        </div>
-        <div class="vr-card">
-          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
-          <div class="txt"><h3>통일 미래 교실 VR</h3><p>2030년의 교실을 학생들이 직접 상상해 봅니다.</p></div>
-        </div>
-        <div class="vr-card">
-          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
-          <div class="txt"><h3>민주시민 토론 VR</h3><p>엇갈리는 입장에 서서 토론해 보는 체험.</p></div>
-        </div>
-        <div class="vr-card">
-          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
-          <div class="txt"><h3>수업용 영상 자료</h3><p>5분 내외로 수업에 바로 쓰는 영상 모음.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ 소식 ═══════════════════════════════════════════════ -->
-  <section id="news">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">소식</div>
-        <h2>사업단 소식과 자료</h2>
-      </div>
-      <!-- 수정: 실제 소식으로 바꿔 주세요 -->
-      <div class="news">
-        <ul>
-          <li><a href="#news"><span class="date">2026.12.18</span><span class="t">사업단 홈페이지를 열었습니다.</span></li>
-          <li><a href="#news"><span class="date">2026.12.12</span><span class="t">평화·통일 교육 교사 연수 참가자를 모집합니다. <span class="tag">모집 중</span></span></a></li>
-          <li><a href="#news"><span class="date">2026.12.05</span><span class="t">민주시민교육 수업 자료집 1권을 배포했습니다.</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ 설문·조사 ══════════════════════════════════════════ -->
-  <section id="survey">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">설문 · 조사</div>
-        <h2>의견을 들려주세요</h2>
-        <p>사업단의 다음 자료와 연수를 정하는 데 그대로 쓰입니다. 3분이면 끝납니다.</p>
-      </div>
-      <div class="grid" style="gap:12px">
-        <!-- 수정: 실제 설문 주소(구글폼 등)를 href에 넣어 주세요 -->
-        <div class="survey">
-          <div class="body">
-            <h3>교사 통일교육 실태 조사</h3>
-            <p>수업에서 통일교육을 다루며 겪는 어려움을 듣습니다.</p>
-          </div>
-          <a class="btn line" href="#survey" style="flex:none">참여</a>
-        </div>
-        <div class="survey">
-          <div class="body">
-            <h3>학생 평화 감수성 조사</h3>
-            <p>학생들이 평화를 어떻게 느끼고 생각하는지 묻습니다.</p>
-          </div>
-          <a class="btn line" href="#survey" style="flex:none">참여</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ 신청 ═══════════════════════════════════════════════ -->
-  <section id="apply">
-    <div class="wrap">
-      <div class="head">
-        <div class="kicker">참여 신청</div>
-        <h2>신청서 쓰기</h2>
-        <p>연수·프로그램·자료를 신청하실 수 있습니다. 담당자가 확인한 뒤 연락드립니다.</p>
-      </div>
-
-      <form class="form" id="applyForm" novalidate>
-        <div class="field">
-          <label for="f-program">신청할 프로그램</label>
-          <select id="f-program" name="program">
-            <option>평화·통일 교육 교사 연수 (기본 과정)</option>
-            <option>민주시민교육 수업 자료 배포</option>
-            <option>찾아가는 평화·통일 교실</option>
-            <option>예비 교사를 위한 통일교육 워크숍</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="f-name">이름</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동">
-        </div>
-        <div class="field">
-          <label for="f-org">소속 <span class="hint">학교명 또는 기관명</span></label>
-          <input id="f-org" name="org" type="text" placeholder="○○초등학교">
-        </div>
-        <div class="field">
-          <label for="f-phone">연락처</label>
-          <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
-        </div>
-        <div class="field">
-          <label for="f-mail">전자 우편 <span class="hint">선택</span></label>
-          <input id="f-mail" name="mail" type="email" inputmode="email" placeholder="name@school.kr">
-        </div>
-        <div class="field">
-          <label for="f-ask">묻고 싶은 것 <span class="hint">선택</span></label>
-          <textarea id="f-ask" name="ask" placeholder="일정이나 인원 등 궁금한 것을 적어 주세요."></textarea>
-        </div>
-        <label class="check">
-          <input id="f-agree" type="checkbox">
-          <span>개인정보 수집·이용에 동의합니다. (신청 확인과 안내 목적으로만 사용하며, 사업 종료 후 파기합니다.)</span>
-        </label>
-        <button class="btn key submit" type="submit">신청서 보내기</button>
-        <p class="note">※ 지금은 화면으로 신청서를 확인하는 단계입니다. 실제 접수는 사업단 전자우편으로 이어집니다.</p>
-      </form>
-
-      <div class="done-panel" id="donePanel" role="status" aria-live="polite">
-        <span class="tick" aria-hidden="true"></span>
-        <h3>신청서를 받았습니다</h3>
-        <p id="doneText">확인 후 연락드리겠습니다.</p>
-        <button class="btn line" type="button" id="againBtn" style="margin-top:18px">다시 쓰기</button>
-      </div>
-    </div>
-  </section>
+  <!-- ══ 참여 신청 ═══════════════════════════════════════════ -->
+  <section id="apply" aria-label="참여 신청"></section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <h4>통일교육 선도대학 사업단</h4>
-        <ul>
-          <li>단장 최윤정</li>
-          <li>춘천교육대학교</li>
-        </ul>
-      </div>
-      <div>
-        <h4>문의</h4>
-        <ul>
-          <li>전화 <span class="tbd">번호 입력</span></li>
-          <li>전자우편 <span class="tbd">주소 입력</span></li>
-          <li>주소 <span class="tbd">주소 입력</span></li>
-        </ul>
-      </div>
-      <div>
-        <h4>바로 가기</h4>
-        <ul>
-          <li><a href="#programs">프로그램 신청</a></li>
-          <li><a href="#vr">VR·영상 체험</a></li>
-          <li><a href="#survey">설문 참여</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="bottom">© 2026 통일교육 선도대학 춘천교대 사업단. 이 홈페이지는 초안이며 내용을 계속 고쳐 나갑니다.</div>
-  </div>
-</footer>
+<footer id="siteFooter"></footer>
 
 <script>
-/* ── 차례 표시: 지금 보고 있는 섹션의 탭을 진하게 ────────────── */
-(function(){
-  const tabs = [...document.querySelectorAll('.tabs a')];
-  const map = new Map(tabs.map(a => [a.getAttribute('href').slice(1), a]));
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      tabs.forEach(a => a.classList.remove('on'));
-      const t = map.get(e.target.id);
-      if (t) t.classList.add('on');
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
-  if (tabs[0]) tabs[0].classList.add('on');
-})();
+/* ══════════════════════════════════════════════════════════════════
+   SITE_DATA — 홈페이지의 ‘변하는 내용’은 모두 이 객체 하나에 있습니다.
+   ──────────────────────────────────────────────────────────────────
+   · 연구원은 HTML 태그를 건드리지 말고, 아래 항목의 값만 고치거나
+     { ... } 한 덩어리를 복사해 추가·삭제하면 됩니다.
+   · 문장은 큰따옴표(" ")로 감쌉니다. 문장 안에 따옴표를 쓸 때는
+     작은따옴표(' ')를 쓰세요.
+   · 항목과 항목 사이에는 쉼표(,)를 꼭 넣습니다.
+   · 아직 모르는 값은 "" 로 두면 화면에 점선 ‘입력 필요’로 보입니다.
+   · 아직 확인하지 않은 예시 항목에는  tbd: true  를 넣으면
+     ‘예시 · 확인 필요’ 배지가 붙습니다. 확인되면 tbd: true 를 지우세요.
+   · 복붙용 템플릿과 3분 가이드는 README.md 에 있습니다.
+   ══════════════════════════════════════════════════════════════════ */
+const SITE_DATA = {
 
-/* ── 프로그램 카드의 신청 버튼 → 신청서의 프로그램 칸 채우기 ─── */
-(function(){
-  const sel = document.getElementById('f-program');
-  document.querySelectorAll('[data-apply]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const want = btn.dataset.apply;
-      [...sel.options].forEach(o => { if (o.text.trim() === want) sel.value = o.text; });
-      document.getElementById('apply').scrollIntoView({behavior:'smooth', block:'start'});
-    });
+  /* ── 1. 사업단 기본 정보 · 연락처 (바닥글·메일 접수 버튼에 쓰임) ── */
+  site: {
+    name: "통일교육 선도대학 사업단",
+    org: "춘천교육대학교",
+    director: "최윤정",
+    siteUrl: "https://forjihyung-a11y.github.io/cnuepeace/",
+    updated: "2026-12-18",       // 내용을 고친 날짜
+    phone: "",                   // 예: "033-260-0000"  ← 모르면 "" 그대로
+    email: "",                   // 예: "uniedu@cnue.ac.kr" ← ‘메일로 접수하기’가 이 주소로 열립니다
+    address: "",                 // 예: "강원특별자치도 춘천시 공지로 126"
+    copyright: "© 2026 통일교육 선도대학 춘천교대 사업단. 이 홈페이지의 내용은 계속 고쳐 나갑니다."
+  },
+
+  /* ── 2. 첫 화면 ─────────────────────────────────────────────── */
+  hero: {
+    eyebrow: "춘천교육대학교 · 통일교육 선도대학 사업단",
+    title: "교실에서 만든 평화·통일 교육,",
+    titleSub: "이제 학교 밖으로",
+    subtitle: "3·4년차 확산, 그리고 계속 지정·고도화 — 자료와 프로그램을 함께 쓰도록 나눕니다",
+    lead: "사업단은 지난 2년 동안 만든 교육과정·연수·디지털 체험 콘텐츠를 다른 학교와 교육기관에 열어 드립니다. 통일교육에 관심 있는 시민·지자체·공공기관도 같은 자료를 가져가 쓸 수 있습니다. 3·4년차 확산에 이어 계속 지정(재지정)·고도화까지 내다보고 운영합니다.",
+    ctas: [
+      { label: "자료 요청·프로그램 신청", href: "#apply", style: "primary" },
+      { label: "사업 기록 보기", href: "#archive", style: "ghost" }
+    ],
+    printLabel: "인쇄 · PDF 저장"
+  },
+
+  /* ── 3. 상단 메뉴 (id 는 아래 섹션 id와 같아야 합니다) ───────── */
+  nav: [
+    { id: "audience", label: "대상별 안내" },
+    { id: "about", label: "사업 소개" },
+    { id: "greeting", label: "단장 인사" },
+    { id: "programs", label: "프로그램" },
+    { id: "materials", label: "자료 나눔" },
+    { id: "archive", label: "사업 기록" },
+    { id: "survey", label: "설문" },
+    { id: "apply", label: "신청" }
+  ],
+
+  /* ── 4. Hero 아래 대상별 4카드 ──────────────────────────────── */
+  audience: {
+    kicker: "누구를 위한 곳인가",
+    title: "네 갈래 문으로 들어오세요",
+    lead: "내 상황에 맞는 카드를 고르면 프로그램·자료·신청으로 바로 이어집니다.",
+    ctaLabel: "이 대상으로 신청하기",
+    cards: [
+      {
+        id: "preservice", no: "1",
+        title: "예비교사", sub: "교대 · 교육대학원 재학생",
+        desc: "예비 교사를 위한 통일교육 워크숍과 전국 5개 교대가 함께 만든 포럼 자료를 만나 보세요.",
+        links: [
+          { label: "프로그램", href: "#programs" },
+          { label: "자료 나눔", href: "#materials" }
+        ]
+      },
+      {
+        id: "teacher", no: "2",
+        title: "현장 교사·학교", sub: "초·중·고 교사 · 학교 단위",
+        desc: "교사 연수, 수업 자료, 찾아가는 평화·통일 교실을 학교 단위로 신청하세요.",
+        links: [
+          { label: "프로그램", href: "#programs" },
+          { label: "자료 나눔", href: "#materials" }
+        ]
+      },
+      {
+        id: "gangwon", no: "3",
+        title: "강원·접경 기관", sub: "지자체 · 공공기관 · 지역사회",
+        desc: "철원·화천·양구·인제 현장체험 코스와 캠페인 운영 키트를 함께 운영합니다.",
+        links: [
+          { label: "자료 나눔", href: "#materials" },
+          { label: "사업 기록", href: "#archive" }
+        ]
+      },
+      {
+        id: "citizen", no: "4",
+        title: "유학생·시민", sub: "유학생 · 해외동포 · 일반 시민",
+        desc: "영문 소개와 온라인 학습여행, 공개 특강으로 누구나 참여할 수 있습니다.",
+        links: [
+          { label: "English", href: "#en" },
+          { label: "사업 기록", href: "#archive" }
+        ]
+      }
+    ]
+  },
+
+  /* ── 5. 사업 소개 · 발전계획 표 · 영문 소개 ─────────────────── */
+  about: {
+    kicker: "사업 소개",
+    title: "통일교육의 오늘을 만드는 네 가지 일",
+    lead: "통일교육은 북을 아는 일이기 전에, 서로 다른 사람이 함께 살아가는 법을 배우는 일이라고 생각합니다. 사업단은 그 배움이 교실에서 실제로 일어나도록 교육과정·연수·체험·네트워크를 함께 만들고, 그 결과를 다른 학교와 기관이 다시 쓸 수 있도록 열어 둡니다.",
+    pillars: [
+      { no: "1", title: "교육과정 개발", desc: "평화·통일·민주시민 교육을 담은 수업 자료와 교육과정을 개발합니다." },
+      { no: "2", title: "교사 연수", desc: "현장 교사와 예비 교사를 위한 연수와 워크숍을 운영합니다." },
+      { no: "3", title: "디지털 체험", desc: "VR·영상과 온라인 학습여행으로 접하기 어려운 현장을 교실 안으로 가져옵니다." },
+      { no: "4", title: "지역 협력", desc: "학교·기관·지역사회와 함께하는 통일교육 네트워크를 만듭니다." }
+    ],
+    plan: {
+      kicker: "발전 계획",
+      title: "1~4단계, 그리고 계속 지정·고도화",
+      lead: "지금 어느 단계에 있고, 다음 단계에서 무엇을 어디까지 넓힐지 표로 공개합니다. 연차·목표·핵심지표는 매년 이 표에서 고칩니다.",
+      columns: ["단계", "연차", "목표", "핵심지표"],
+      rows: [
+        { stage: "1단계", name: "기반 구축", year: "2025년 (1년차)", goal: "교육과정·교재·온라인 콘텐츠의 기틀 만들기", kpi: "교육과정·교재 초안, 온라인 학습여행 착수", tbd: true },
+        { stage: "2단계", name: "성과 축적", year: "2026년 (2년차)", goal: "온라인 학습여행·캠페인·포럼·현장체험 운영 성과 쌓기", kpi: "학습여행 10개 지역, 포럼 5개 교대, KOCW 누적 조회 1.3만 회", current: true, tbd: true },
+        { stage: "3단계", name: "확산", year: "2027년 (3년차)", goal: "타 교대·학교·기관이 우리 모델을 가져가 적용", kpi: "적용 학교·기관 수, 자료 내려받기 수, 연수 이수자 수", tbd: true },
+        { stage: "4단계", name: "정착", year: "2028년 (4년차)", goal: "모델 매뉴얼과 성과보고서로 자리 잡기", kpi: "매뉴얼 발간, 활용 기관 수, 자체 운영 전환", tbd: true },
+        { stage: "계속 지정·고도화", name: "확장형", year: "2029년~ (재지정·고도화)", goal: "재지정 이후에도 확산 모델을 고도화하고 자체 예산·조직으로 상시 운영", kpi: "재지정 평가 등급, 확산 실적, 자체 예산 확보, 상시 운영 체계", tbd: true }
+      ],
+      note: "‘지금’ 표시는 2026년 2년차 기준입니다. ‘확인 필요’ 표시는 아직 사업단 내부 확인을 거치지 않은 초안 값이니 확인되면 각 행의 tbd: true 를 지우세요."
+    },
+    en: {
+      label: "ENGLISH",
+      title: "About the Program",
+      text: "Chuncheon National University of Education (CNUE) is a national university selected for the Ministry of Unification's Unification Education Leading University program. We develop peace, unification and democratic-citizenship curricula, train pre-service and in-service teachers, publish the 'Unification Online Study Trip' as an open KOCW course, and work with schools, local governments and border-region institutions in Gangwon Province. This website keeps a running record of every event and video, and shares our models as open packages for other universities and institutions to adopt. For cooperation or to request materials, please use the application form or contact us by e-mail."
+    }
+  },
+
+  /* ── 6. 단장 인사 ──────────────────────────────────────────── */
+  greeting: {
+    kicker: "단장 인사",
+    title: "인사말",
+    quote: "통일은 어느 날 갑자기 오는 것이 아니라, 오늘 교실에서 다른 사람의 이야기를 끝까지 들어 주는 아이들 안에서 조금씩 자랍니다. 사업단은 그 자라남을 돕는 자료와 사람을 만들겠습니다.",
+    name: "최윤정",
+    role: "통일교육 선도대학 춘천교대 사업단 단장"
+  },
+
+  /* ── 7. 프로그램 (항목을 추가·삭제하면 신청 폼의 선택지도 바뀝니다) ── */
+  programs: {
+    kicker: "프로그램",
+    title: "지금 신청할 수 있는 것",
+    lead: "대상과 일정을 보고 바로 신청하실 수 있습니다. 학교 단위 신청도 받습니다.",
+    items: [
+      {
+        kind: "교사 연수", title: "평화·통일 교육 교사 연수 (기본 과정)", action: "신청",
+        meta: ["대상 초·중등 교사", { text: "일정 확인 필요", tbd: true }, { text: "정원 확인 필요", tbd: true }]
+      },
+      {
+        kind: "수업 자료", title: "민주시민교육 수업 자료 배포", action: "받기",
+        meta: ["대상 초·중·고", "내려받기 무료"]
+      },
+      {
+        kind: "학생 프로그램", title: "찾아가는 평화·통일 교실", action: "신청",
+        meta: ["대상 초·중·고 학급", { text: "일정 확인 필요", tbd: true }, "학교 단위 신청"]
+      },
+      {
+        kind: "연수", title: "예비 교사를 위한 통일교육 워크숍", action: "신청",
+        meta: ["대상 교육대학 재학생", { text: "일정 확인 필요", tbd: true }]
+      }
+    ]
+  },
+
+  /* ── 8. 확산 패키지형 자료 나눔 (카드마다 대상·활용법·문의 3줄) ── */
+  materials: {
+    kicker: "자료 나눔",
+    title: "가져가서 바로 쓰는 확산 패키지",
+    lead: "다른 대학·학교·기관이 우리 사업단의 모델을 그대로 가져가 쓸 수 있도록 운영안·교재·콘텐츠를 열어 둡니다.",
+    modelNote: {
+      title: "선도대학 모델 활용 안내",
+      text: "타 대학·기관이 사업계획서나 교육과정에 우리 사업단의 모델을 적을 때 근거로 쓸 수 있도록, 운영안·교재·콘텐츠를 열어 둡니다. 2027년 1학기 ‘대학생을 위한 평화통일 특강·강좌 지원 사업’ 공고는 선도대학의 통일교육 모델·프로그램을 활용·연계하는 대학에 가점을 준다고 안내하고 있습니다. 가져가 쓰실 때는 어떤 자료를 어떻게 썼는지 사업단에 한 줄만 알려 주시면 보급 실적으로 기록합니다."
+    },
+    packages: [
+      {
+        no: "1", title: "통일온라인 학습여행",
+        summary: "화천·양구·인제와 미국·영국·프랑스·벨기에 등 10개 지역을 영상으로 걷는 KOCW 공개 강의입니다.",
+        forWho: "교대생·교사·일반 시민 누구나",
+        howTo: "수업 전후 예습·복습 자료로 재생하거나, 지역 연수·현장 강의의 도입 영상으로 활용합니다.",
+        contact: "사업단 문의 · 강의 주소 확인 필요",
+        link: { label: "영상·VR 아카이브에서 보기", href: "#archive" },
+        tbd: true
+      },
+      {
+        no: "2", title: "나라사랑 캠페인 운영 키트",
+        summary: "태극기 캠페인(어린이집), 글로벌 플로깅 데이, 독도·울릉도 리더 현장체험의 진행안·홍보물·체크리스트입니다.",
+        forWho: "어린이집·초등학교·지역기관",
+        howTo: "행사 진행안과 홍보물을 그대로 쓰고, 체크리스트만 지역 일정에 맞게 고칩니다.",
+        contact: "사업단 문의 · 내려받기 주소 확인 필요",
+        link: { label: "내려받기 주소 준비 중 · 확인 필요", href: "" },
+        tbd: true
+      },
+      {
+        no: "3", title: "미래형 예비교사 통일교육 포럼 자료",
+        summary: "춘천·강원·서울·목포·공주 5개 교대가 함께 발표한 주제와 발표문입니다.",
+        forWho: "교대·교육대학원·교사 연수 담당자",
+        howTo: "세미나·워크숍 참고자료로 발표문을 인용하고, 토론 질문으로 재구성해 씁니다.",
+        contact: "사업단 문의 · 내려받기 주소 확인 필요",
+        link: { label: "내려받기 주소 준비 중 · 확인 필요", href: "" },
+        tbd: true
+      },
+      {
+        no: "4", title: "철원 한탄강 현장체험 코스 운영안",
+        summary: "철원 평화 여정의 이동·식사·안전·강사 섭외 노하우를 담은 운영안입니다.",
+        forWho: "학교·기관 현장체험 담당자",
+        howTo: "견학 일정표를 그대로 쓰거나, 지역만 바꿔 현장체험을 직접 엽니다.",
+        contact: "사업단 문의 · 내려받기 주소 확인 필요",
+        link: { label: "내려받기 주소 준비 중 · 확인 필요", href: "" },
+        tbd: true
+      }
+    ]
+  },
+
+  /* ── 9. 국민대식 누적 아카이브 (행사 1건 = 기록 1건, 영상 1편씩) ──
+     type: "record"(사업기록) | "video"(영상/VR) | "notice"(공지)
+     날짜(date)는 "YYYY-MM-DD" 또는 "YYYY.MM.DD" 로 적으면 최신순으로 자동 정렬됩니다.
+     확인 전 예시 항목에는 tbd: true → ‘예시 · 확인 필요’ 배지.              */
+  archive: {
+    kicker: "사업 기록",
+    title: "행사 1건 = 기록 1건, 영상 1편씩 쌓이는 아카이브",
+    lead: "특강·포럼·현장체험·캠페인은 행사마다 한 건씩, 영상은 편마다 한 건씩 이곳에 계속 쌓입니다. 위 탭으로 골라 볼 수 있습니다.",
+    notice: "‘예시 · 확인 필요’ 배지가 붙은 항목은 공개 자료(대학 소식·지역 언론)나 초안을 바탕으로 넣은 예시입니다. 사업단이 확인해 주면 각 항목의 tbd: true 를 지워 배지를 떼세요.",
+    emptyText: "해당하는 기록이 아직 없습니다.",
+    types: [
+      { id: "record", label: "사업기록" },
+      { id: "video", label: "영상/VR" },
+      { id: "notice", label: "공지" }
+    ],
+    items: [
+      {
+        type: "notice", date: "2026-12-18", tag: "공지",
+        title: "사업단 홈페이지를 개편했습니다",
+        summary: "대상별 안내, 1~4단계 발전계획, 행사·영상 아카이브, 공문용 신청서 내려받기를 한곳에 담았습니다.",
+        link: { label: "", href: "" }
+      },
+      {
+        type: "record", date: "2026-11-27", tag: "특강",
+        title: "악셀 뤼디거 박사 초청 특강",
+        summary: "독일 재통일의 경험과 평화·통일교육의 과제를 듣는 초청 특강을 열었습니다.",
+        link: { label: "CNUE 소식 보기", href: "https://www.cnue.ac.kr/cnue/intro/pr.do?article.offset=0&articleLimit=10&articleNo=42036&mode=view" },
+        tbd: true
+      },
+      {
+        type: "record", date: "2026-09-10", tag: "확산",
+        title: "통일온라인 학습여행 KOCW 누적 조회 1만 3천 회",
+        summary: "KOCW에 공개한 ‘통일온라인 학습여행’이 누적 조회 1만 3천 회를 넘었고, 도서 기탁도 이어졌습니다.",
+        link: { label: "강원일보 기사 보기", href: "https://www.kwnews.co.kr/article/20260910501622" },
+        tbd: true
+      },
+      {
+        type: "record", date: "2026-08-19", tag: "포럼",
+        title: "미래형 예비교사 통일교육 포럼",
+        summary: "춘천·강원·서울·목포·공주교대가 함께 발표하고 토론했습니다.",
+        link: { label: "강원일보 기사 보기", href: "https://www.kwnews.co.kr/article/20260819501633" },
+        tbd: true
+      },
+      {
+        type: "record", date: "2026-06-08", tag: "현장체험",
+        title: "철원 평화 여정",
+        summary: "철원 한탄강 일대에서 평화·통일 현장체험을 진행했습니다.",
+        link: { label: "강원일보 기사 보기", href: "https://www.kwnews.co.kr/article/20260607500932" },
+        tbd: true
+      },
+      {
+        type: "record", date: "2026-05-28", tag: "캠페인",
+        title: "2026 평화·통일미래 콘텐츠 공모전 콜라보 카페",
+        summary: "공모전 참여를 독려하는 콜라보 카페를 열었습니다.",
+        link: { label: "CNUE 소식 목록 보기", href: "https://www.cnue.ac.kr/cnue/intro/pr.do?article.offset=40&articleLimit=10&mode=list" },
+        tbd: true
+      },
+      {
+        type: "record", date: "2026-05-25", tag: "현장체험",
+        title: "독도에서 만나는 통일교육",
+        summary: "독도 현장에서 통일교육과 독도 교육을 이어 갔습니다.",
+        link: { label: "강원일보 기사 보기", href: "https://www.kwnews.co.kr/article/20260525501138" },
+        tbd: true
+      },
+      {
+        type: "video", date: "", tag: "온라인 학습여행",
+        title: "통일온라인 학습여행 — 화천·양구·인제 편",
+        summary: "접경 지역의 현장을 영상으로 걷는 KOCW 공개 강의입니다.",
+        link: { label: "KOCW 강의 링크 확인 필요", href: "" },
+        tbd: true
+      },
+      {
+        type: "video", date: "", tag: "온라인 학습여행",
+        title: "통일온라인 학습여행 — 해외 편 (미국·영국·프랑스·벨기에 등 10개 지역)",
+        summary: "해외의 분단·화해·평화 현장을 영상으로 만납니다.",
+        link: { label: "KOCW 강의 링크 확인 필요", href: "" },
+        tbd: true
+      },
+      {
+        type: "notice", date: "", tag: "공고",
+        title: "2027년 1학기 대학생을 위한 평화통일 특강·강좌 지원 사업 공고",
+        summary: "선도대학의 통일교육 모델·프로그램을 활용·연계하는 대학에 가점이 주어지는 외부 공고입니다.",
+        link: { label: "공고문 PDF 보기", href: "https://www.uniedu.go.kr/uniedu/atchfile/down/F000186869.pdf" },
+        tbd: true
+      }
+    ]
+  },
+
+  /* ── 10. 설문 ──────────────────────────────────────────────── */
+  survey: {
+    kicker: "설문 · 조사",
+    title: "의견을 들려주세요",
+    lead: "사업단의 다음 자료와 연수를 정하는 데 그대로 쓰입니다. 3분이면 끝납니다.",
+    items: [
+      {
+        title: "교사 통일교육 실태 조사",
+        desc: "수업에서 통일교육을 다루며 겪는 어려움을 듣습니다.",
+        href: "", state: "예시 · 확인 필요", tbd: true
+      },
+      {
+        title: "학생 평화 감수성 조사",
+        desc: "학생들이 평화를 어떻게 느끼고 생각하는지 묻습니다.",
+        href: "", state: "예시 · 확인 필요", tbd: true
+      }
+    ]
+  },
+
+  /* ── 11. 참여 신청 (폼 · 공문용 신청서 내려받기 · mailto 접수) ──
+     forms 의 id(hwp, docx)는 아래 FORM_FILES 의 파일과 짝을 이룹니다. */
+  apply: {
+    kicker: "참여 신청",
+    title: "신청서 쓰기",
+    lead: "연수·프로그램·자료를 신청하실 수 있습니다. 화면에 쓰고 ‘메일로 접수하기’를 누르거나, 공문·결재용 신청서 파일을 내려받아 보내 주세요.",
+    reply: "접수 후 3영업일 이내에 담당자가 회신합니다.",
+    replySub: "회신 기한은 접수일 다음 날부터 3영업일입니다. 일정이 정해지면 문자 또는 전자우편으로 알려 드립니다.",
+    privacy: "개인정보 수집·이용에 동의합니다. (신청 확인과 안내 목적으로만 사용하며, 사업 종료 후 파기합니다.)",
+    submitLabel: "신청서 확인하기",
+    formNote: "※ ‘신청서 확인하기’ 뒤 ‘메일로 접수하기’(또는 ‘메일 앱으로 접수하기’)를 눌러 발송해야 접수가 끝납니다.",
+    extraPrograms: ["자료 나눔 패키지 요청", "기타 문의"],
+    formsHeading: "공문·결재용 신청서 내려받기",
+    formsNote: "학교·기관 결재용 양식입니다. 한글(.hwp)과 워드(.docx) 중 익숙한 것으로 받아 쓰세요.",
+    forms: [
+      { id: "hwp", label: "신청서 (.hwp) 내려받기", filename: "춘천교대_통일교육_선도대학_사업단_신청서.hwp" },
+      { id: "docx", label: "신청서 (.docx) 내려받기", filename: "춘천교대_통일교육_선도대학_사업단_신청서.docx" }
+    ],
+    mailHeading: "메일로 접수하기",
+    mailNote: "지금까지 쓴 신청서 내용을 메일 본문에 담아 메일 앱을 엽니다. 메일 앱에서 발송을 눌러 주세요.",
+    mailLabel: "메일로 접수하기",
+    mailMissing: "접수용 전자우편 주소를 준비하고 있습니다. 우선 위의 신청서 파일(.hwp/.docx)을 내려받아 담당자에게 보내 주세요.",
+    doneTitle: "신청서를 확인했습니다",
+    doneText: "‘메일로 접수하기’를 눌러 메일 앱에서 발송해 주세요.",
+    panelMailLabel: "메일 앱으로 접수하기",
+    againLabel: "다시 쓰기"
+  }
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   FORM_FILES — 공문·결재용 신청서 파일 원본(자동 생성 · 보통 건드리지 않음)
+   · 신청서 양식 자체를 새로 만들려면 피클에게 요청하세요.
+   · 버튼 이름·파일명은 위 SITE_DATA.apply.forms 에서 바꿉니다.
+   ══════════════════════════════════════════════════════════════════ */
+const FORM_FILES = {
+  hwp: "data:application/x-hwp;base64,0M8R4KGxGuEAAAAAAAAAAAAAAAAAAAAAPgADAP7/CQAGAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAEAAACwAAAAEAAAD+////AAAAAAwAAAD///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9SAG8AbwB0ACAARQBuAHQAcgB5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFgAFAf//////////BgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIte2gEAAACAi17aAQQAAACADAAAAAAAAEYAaQBsAGUASABlAGEAZABlAHIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAIBCgAAAP//////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAARABvAGMASQBuAGYAbwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAgD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAANgEAAAAAAABCAG8AZAB5AFQAZQB4AHQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgABAf//////////BAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgIte2gEAAACAi17aAQAAAAAAAAAAAAAAAFMAZQBjAHQAaQBvAG4AMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASAAIB////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACQAAAFkEAAAAAAAAUAByAHYAVABlAHgAdAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAgECAAAA//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbAAAABAAAAAAAAABQAHIAdgBJAG0AYQBnAGUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgACAQcAAAANAAAA/////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAABEAAAAAAAAAFMAYwByAGkAcAB0AHMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAEBBQAAAAMAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAi17aAQAAAICLXtoBAAAAAAAAAAAAAAAARABlAGYAYQB1AGwAdABKAFMAYwByAGkAcAB0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAgD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAAAEAAAAAAAAABIAHcAcABTAHUAbQBtAGEAcgB5AEkAbgBmAG8AcgBtAGEAdABpAG8AbgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALAACAf///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAADNAQAAAAAAAEQAbwBjAE8AcAB0AGkAbwBuAHMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWAAEA//////////8LAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAi17aAQAAAICLXtoBAAAAAAAAAAAAAAAAXwBMAGkAbgBrAEQAbwBjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAgH///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAnAAAADAIAAAAAAABKAFMAYwByAGkAcAB0AFYAZQByAHMAaQBvAG4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgACAQgAAAD//////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAANAAAAAAAAAFIAaAB3AHAASAB3AHAAeABPAHIAaQBnAGkAbgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAIBAQAAAAkAAAD/////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD///////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP///////////////wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEhXUCBEb2N1bWVudCBGaWxlAAAAAAAAAAAAAAAAAAAAAAABBQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADtkz9OwzAUxj87L3+IECpQkCj/ws7A2NGChYmBAyBFQoKhgIQ4gA/AIXICxMjAAViQWHoHbhH0Yhc3bahiia35Rc4X6/l7sZ/tHgohMP1Msw5NrGJBkwAC+z1hZabPbNKJPApxO04+R2/99/FXinOc4RIZTpHjCTnucbNEw/qkuXatMGNFVdP5d50tKqpNc1wbGnvfvHc1yrIsJ5vumy2JzYH4n2yvtDjbNunfyA4VgW6oBlNYFX9G2P08Ez4WprVza+Hmwnzwalr/W4v6WWjnFs5N/m7p3JG/O3DuxN9Nzp36u0PnXvV382IHBBmA7yZeIlzgAY+4Q44RgA1by10g3JOcI5bQseRlpsqUas1qZLWn4koHtr9v9VDF1Ywyq1c0P6kDKDOWVOP5zUirYVOgo6MDy8QPAAAAAAAAAAAAAK2XT2jbVhzHv0+WHSVxunRLsnQt7BVWSAbNn/Uw0/VgmoxmG2NeYeBCDmvTrMnwmrA6kEIGPjTQQQIZ5OBDDxnbYQE7GCdFTpoNy6ssB7zhEpwyWMGMHnLYIYMMNihlPD3JNtPoVFlPKJZ/znvv8/3+nqT3O48YeR2ACIAAHsI/9TYkBr0Cro6N3zACECDgamRqrPY9/tOdYih5UsP6pXIoSXH3wZzGvlNQ5f46i1Iksqq6n6ao5JLFE0obhsWY3pvN87YYFMzR9j38vOgBwkY09CP768MF8UCoJwGCr+LZ7R0pJtzeB34dIQichH6e6gLutNdOs70rZU3V6P2Psf7v9/ekiv75pZcfxFbkggjC7BTrSM4jRj6oG5knhE8+JFaa/0wE7slIJRLaat60lKKD1mwe2YvvRrXsTg8mEEUU07iBs+hHPz7BFD7Hp5jEBG5iBtdxDadxGYMYxE304RomEcUEZnAFfZjEFPoxhuuYwTimMY7LGMM4+tGLkspm3Ui9ljm+HVbv5grpx+k+1FKL50gtU3zGopj/05D4se8rbVAZLVN8u1HTKBaWtFQ+s3tOG81QHG5vpCieFALKcr4PFEcL3TmK+3sUZ0DyqjqnUUS1jVRJpThM/51e0pCgWNir5CbLjZI3s0upnvxlg5ySVtDIlag5UutzzsIbW/oVgY3T7mE3Km+/fQN0vMGvjxN+VBco3pdWBB8gtuguPiVPySIW9ZvXegAj0oHA+tKq/wR/fAgI3vq+LFJbpFKM+ICqFi7cw4X7s/qypIgkb33fhmF/nWT/syU/DHHJ9UjEPtKbFiTRQKr4vj5FEUomshQHKlsdFCzSnVNViiWtmDEjl8qPshRieTTzV/I72YxK+eEfeO9iPlJqq/bnPeOpjrQZGVjLlhoXzSXbEu23iPYaomOE58EUI+u481tu5MQ2HrHg+fTrxh0S7CJIFoQmwyGQgTUke8DeXb1wxxnBuTOSS8547CK0WBD0xxmG/EHCH5QUg8r8lgxlR9TccMfj3J0Wl9wR7SKIFoRWw50YDtQv5HjRDUdE5474XXLEaxfBa0FoMxxZqb6S3fDE69yTIy554rOL0GxBeMHwhJJA8XeVYlYr5WVgXcm64Y3PuTftLnnT5HyPcNTwJovIw0ebFHNaZ8ENV5qcu/KiS65IzlfMS9UVs5xPFmUE7oU1ttn9rOyGN5Jzbzpc8qbZLsIRC0KnuWLIicSs1lk43Gbbtgc7MqJ6CfTLetiVN5NtxC4LYpeJKLAdIAOaKFP0YERldcnqFinImC+wnSKrSfy7A2u9cIbMKo7aPt+cv5tnyUFtwcY7bRnvGNcjrnjforyairNtpPGAZ5XWgrJcV2lSdFP+qGMbzmOUYvZnXiF+tDerhcuPcyxlFLe1xivFcxb3XzFoY02M1lwkZ8FqvlubMhaURUU2XthyVUVQ47Sc8UmC1mWLVZXFTXYDrubD5ektXnfSf+WwsdrxHwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0ACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACJUE5HDQoaCgAAAA1JSERSAAAAAQAAAAEIBAAAALUcDAIAAAALSURBVHicY2RgAAAABQABb2hnvAAAAABJRU5ErkJgggAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGNgQAX/gQAAbrtu0RQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+/wAABgICAGC2op9hENQRtMYAYJfAnYwBAAAAYLain2EQ1BG0xgBgl8CdjDAAAACdAQAADgAAAAIAAAB4AAAAAwAAAIQAAAAEAAAAkAAAABQAAACoAAAABQAAAOgAAAAGAAAA9AAAAAgAAAAAAQAACQAAABgBAAAMAAAAXAEAAA0AAABoAQAACwAAAHQBAAAOAAAAgAEAABUAAACIAQAAAAAAAJABAAAfAAAAAQAAAAAAAAAfAAAAAQAAAAAAAAAfAAAABwAAAGUAZAB3AGEAcgBkAAAAAAAfAAAAHAAAADIAMAAyADYARLEgADMA1MYgADEANgB8xyAA1MaUxnzHIAAkxgTIIAA2ADoANQA2ADoANAAwAAAAHwAAAAEAAAAAAAAAHwAAAAEAAAAAAAAAHwAAAAcAAABlAGQAdwBhAHIAZAAAAAAAHwAAAB4AAAA4ACwAIAAwACwAIAAwACwAIAA0ADYANgAgAFcASQBOADMAMgBMAEUAVwBpAG4AZABvAHcAcwBfADcAAABAAAAA0GXGmsa03AFAAAAAgFbUviC13AFAAAAAAAAAAAAAAAADAAAAAAAAAAMAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOgBcAFUAcwBlAHIAcwBcAGMAYQBiAHMAbwBcAEEAcABwAEQAYQB0AGEAXABMAG8AYwBhAGwAXABUAGUAbQBwAFwAcAByAHYAMAAwADAAMAA0AGMAMgAwADUAMABmAGIALgBwAG4AZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABUyu8A/MvvAAEAAAC2HJJk/////wAAAABMve8ATL3vAMoxbmQBAAAAVMrvAOYybmQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGNkgAAA99+IqQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAIAAAADAAAA/v///wUAAAAGAAAABwAAAAgAAAD+////CgAAAAsAAAAMAAAADQAAAA4AAAAPAAAAEAAAABEAAAASAAAAEwAAABQAAAAVAAAAFgAAABcAAAAYAAAAGQAAABoAAAD+/////v///x0AAAD+/////v///yAAAAAhAAAAIgAAACMAAAAkAAAAJQAAACYAAAD+////KAAAACkAAAAqAAAAKwAAACwAAAAtAAAALgAAAC8AAAD+/////v////7///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8BAAAAAgAAAAMAAAD+////BQAAAAYAAAAHAAAACAAAAAkAAAAKAAAA/v////7////9/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==",
+  docx: "data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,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"
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   이 아래는 화면을 그리는 코드입니다. 연구원은 고칠 필요 없습니다.
+   ══════════════════════════════════════════════════════════════════ */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const has = (v) => v !== null && v !== undefined && String(v).trim() !== "";
+const esc = (s) => String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tbdSpan = (txt) => '<span class="tbd">' + esc(txt || "입력 필요") + "</span>";
+const tbdBadge = (txt) => '<span class="badge tbd-badge">' + esc(txt || "예시 · 확인 필요") + "</span>";
+const showDate = (d) => (has(d) ? esc(String(d).replace(/-/g, ".")) : tbdSpan("날짜 확인 필요"));
+
+/* ── 대상별 4카드 ────────────────────────────────────────────── */
+function renderAudience() {
+  const sec = document.getElementById("audience");
+  const A = SITE_DATA.audience;
+  if (!sec) return;
+  if (!A || !A.cards || !A.cards.length) { sec.hidden = true; return; }
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(A.kicker) + "</div>" +
+      "<h2>" + esc(A.title) + "</h2>" +
+      (has(A.lead) ? "<p>" + esc(A.lead) + "</p>" : "") +
+    "</div>" +
+    '<div class="grid four">' +
+      A.cards.map((c) =>
+        '<article class="aud-card">' +
+          '<div class="aud-top"><span class="num">' + esc(c.no) + "</span>" + (c.tbd ? tbdBadge() : "") + "</div>" +
+          "<h3>" + esc(c.title) + "</h3>" +
+          (has(c.sub) ? '<div class="aud-sub">' + esc(c.sub) + "</div>" : "") +
+          "<p>" + esc(c.desc) + "</p>" +
+          '<div class="aud-links">' + (c.links || []).map((l) => '<a href="' + esc(l.href) + '">' + esc(l.label) + " →</a>").join("") + "</div>" +
+          '<button class="btn line aud-cta" type="button" data-audience="' + esc(c.id) + '">' + esc(A.ctaLabel || "이 대상으로 신청하기") + "</button>" +
+        "</article>"
+      ).join("") +
+    "</div>" +
+  "</div>";
+}
+
+/* ── 사업 소개 · 발전계획 표 · 영문 소개 ─────────────────────── */
+function renderAbout() {
+  const sec = document.getElementById("about");
+  const A = SITE_DATA.about;
+  if (!sec || !A) return;
+  const P = A.plan;
+  const cur = P && P.rows ? P.rows.find((r) => r.current) : null;
+
+  let planHtml = "";
+  if (P && P.rows && P.rows.length) {
+    const cols = P.columns || ["단계", "연차", "목표", "핵심지표"];
+    planHtml =
+      '<div class="plan" id="plan">' +
+        '<div class="subhead">' +
+          "<div>" +
+            '<div class="kicker">' + esc(P.kicker) + "</div>" +
+            "<h3>" + esc(P.title) + "</h3>" +
+            (has(P.lead) ? "<p>" + esc(P.lead) + "</p>" : "") +
+          "</div>" +
+          (cur ? '<span class="now-chip">지금: ' + esc(cur.stage) + " · " + esc(cur.year) + "</span>" : "") +
+        "</div>" +
+        '<div class="table-scroll">' +
+          '<table class="plan-table">' +
+            '<thead><tr>' + cols.map((c) => '<th scope="col">' + esc(c) + "</th>").join("") + "</tr></thead>" +
+            "<tbody>" +
+              P.rows.map((r) =>
+                '<tr class="' + (r.current ? "is-current" : "") + '">' +
+                  '<th scope="row">' +
+                    '<span class="stage">' + esc(r.stage) + (has(r.name) ? " · " + esc(r.name) : "") + "</span>" +
+                    (r.current ? '<span class="chip">지금</span>' : "") +
+                    (r.tbd ? " " + tbdBadge("확인 필요") : "") +
+                  "</th>" +
+                  "<td>" + esc(r.year) + "</td>" +
+                  "<td>" + esc(r.goal) + "</td>" +
+                  "<td>" + esc(r.kpi) + "</td>" +
+                "</tr>"
+              ).join("") +
+            "</tbody>" +
+          "</table>" +
+        "</div>" +
+        (has(P.note) ? '<p class="plan-note">' + esc(P.note) + "</p>" : "") +
+      "</div>";
+  }
+
+  const enHtml = (A.en && has(A.en.text))
+    ? '<div class="en-block" id="en" lang="en">' +
+        '<div class="label">' + esc(A.en.label || "ENGLISH") + "</div>" +
+        "<h3>" + esc(A.en.title) + "</h3>" +
+        "<p>" + esc(A.en.text) + "</p>" +
+      "</div>"
+    : "";
+
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(A.kicker) + "</div>" +
+      "<h2>" + esc(A.title) + "</h2>" +
+    "</div>" +
+    '<p class="about-lead">' + esc(A.lead) + "</p>" +
+    '<div class="grid four" style="margin-top:30px">' +
+      (A.pillars || []).map((p) =>
+        '<div class="card">' +
+          '<span class="num">' + esc(p.no) + "</span>" +
+          "<h3>" + esc(p.title) + "</h3>" +
+          "<p>" + esc(p.desc) + "</p>" +
+        "</div>"
+      ).join("") +
+    "</div>" +
+    planHtml + enHtml +
+  "</div>";
+}
+
+/* ── 단장 인사 ───────────────────────────────────────────────── */
+function renderGreeting() {
+  const sec = document.getElementById("greeting");
+  const G = SITE_DATA.greeting;
+  if (!sec) return;
+  if (!G) { sec.hidden = true; return; }
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(G.kicker) + "</div>" +
+      "<h2>" + esc(G.title) + "</h2>" +
+    "</div>" +
+    '<div class="greeting">' +
+      "<blockquote>" + esc(G.quote) + "</blockquote>" +
+      '<div class="who"><span class="name">' + esc(G.name) + '</span><span class="role">' + esc(G.role) + "</span></div>" +
+    "</div>" +
+  "</div>";
+}
+
+/* ── 프로그램 ────────────────────────────────────────────────── */
+function renderPrograms() {
+  const sec = document.getElementById("programs");
+  const P = SITE_DATA.programs;
+  if (!sec) return;
+  if (!P || !P.items || !P.items.length) { sec.hidden = true; return; }
+  const metaItem = (m) => (typeof m === "string")
+    ? "<span>" + esc(m) + "</span>"
+    : '<span class="' + (m.tbd ? "tbd" : "") + '">' + esc(m.text || "") + "</span>";
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(P.kicker) + "</div>" +
+      "<h2>" + esc(P.title) + "</h2>" +
+      (has(P.lead) ? "<p>" + esc(P.lead) + "</p>" : "") +
+    "</div>" +
+    '<div class="grid" style="gap:12px">' +
+      P.items.map((p) =>
+        '<div class="prog">' +
+          '<div class="body">' +
+            '<span class="kind">' + esc(p.kind) + "</span>" +
+            "<h3>" + esc(p.title) + (p.tbd ? " " + tbdBadge("확인 필요") : "") + "</h3>" +
+            '<div class="meta">' + (p.meta || []).map(metaItem).join("") + "</div>" +
+          "</div>" +
+          '<button class="go" type="button" data-apply="' + esc(p.title) + '">' + esc(p.action || "신청") + "</button>" +
+        "</div>"
+      ).join("") +
+    "</div>" +
+  "</div>";
+}
+
+/* ── 확산 패키지형 자료 나눔 ──────────────────────────────────── */
+function renderMaterials() {
+  const sec = document.getElementById("materials");
+  const M = SITE_DATA.materials;
+  if (!sec) return;
+  if (!M || !M.packages || !M.packages.length) { sec.hidden = true; return; }
+  const noteHtml = (M.modelNote && has(M.modelNote.text))
+    ? '<div class="model-note"><strong>' + esc(M.modelNote.title || "선도대학 모델 활용 안내") + "</strong><p>" + esc(M.modelNote.text) + "</p></div>"
+    : "";
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(M.kicker) + "</div>" +
+      "<h2>" + esc(M.title) + "</h2>" +
+      (has(M.lead) ? "<p>" + esc(M.lead) + "</p>" : "") +
+    "</div>" +
+    noteHtml +
+    '<div class="grid two" style="gap:14px; margin-top:14px">' +
+      M.packages.map((p) => {
+        const linkHtml = (p.link && has(p.link.href))
+          ? '<a class="pkg-link" href="' + esc(p.link.href) + '">' + esc(p.link.label || "보기") + " →</a>"
+          : (p.link && has(p.link.label) ? tbdSpan(p.link.label) : "");
+        return '<article class="card pkg">' +
+          '<div class="pkg-head"><span class="num">' + esc(p.no) + "</span><h3>" + esc(p.title) + "</h3>" + (p.tbd ? tbdBadge() : "") + "</div>" +
+          '<p class="pkg-sum">' + esc(p.summary) + "</p>" +
+          '<dl class="pkg-lines">' +
+            "<div><dt>대상</dt><dd>" + esc(p.forWho) + "</dd></div>" +
+            "<div><dt>활용법</dt><dd>" + esc(p.howTo) + "</dd></div>" +
+            "<div><dt>문의</dt><dd>" + esc(p.contact) + "</dd></div>" +
+          "</dl>" +
+          '<div class="pkg-foot">' + linkHtml + "</div>" +
+        "</article>";
+      }).join("") +
+    "</div>" +
+  "</div>";
+}
+
+/* ── 누적 아카이브 (사업기록 · 영상/VR · 공지) ───────────────── */
+function archiveTypeLabel(id) {
+  const types = (SITE_DATA.archive && SITE_DATA.archive.types) || [];
+  const t = types.find((x) => x.id === id);
+  return t ? t.label : id;
+}
+function renderArchive() {
+  const sec = document.getElementById("archive");
+  const A = SITE_DATA.archive;
+  if (!sec) return;
+  if (!A || !A.items || !A.items.length) { sec.hidden = true; return; }
+  const types = A.types || [
+    { id: "record", label: "사업기록" },
+    { id: "video", label: "영상/VR" },
+    { id: "notice", label: "공지" }
+  ];
+  const items = A.items.slice().sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const countOf = (id) => (id === "all" ? items.length : items.filter((i) => i.type === id).length);
+
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(A.kicker) + "</div>" +
+      "<h2>" + esc(A.title) + "</h2>" +
+      (has(A.lead) ? "<p>" + esc(A.lead) + "</p>" : "") +
+    "</div>" +
+    (has(A.notice) ? '<p class="arc-notice">' + esc(A.notice) + "</p>" : "") +
+    '<div class="archive-bar" role="group" aria-label="사업 기록 분류">' +
+      '<button class="arc-tab on" type="button" data-filter="all" aria-pressed="true">전체 <span>' + countOf("all") + "</span></button>" +
+      types.map((t) =>
+        '<button class="arc-tab" type="button" data-filter="' + esc(t.id) + '" aria-pressed="false">' + esc(t.label) + " <span>" + countOf(t.id) + "</span></button>"
+      ).join("") +
+    "</div>" +
+    '<div class="arc-grid" id="arcGrid">' +
+      items.map((i) => {
+        const linkHtml = (i.link && has(i.link.href))
+          ? '<a class="arc-link" href="' + esc(i.link.href) + '" target="_blank" rel="noopener">' + esc(i.link.label || "자세히 보기") + " ↗</a>"
+          : (i.link && has(i.link.label) ? '<span class="arc-link tbd">' + esc(i.link.label) + "</span>" : "");
+        const meta = [];
+        if (has(i.place)) meta.push("<span>" + esc(i.place) + "</span>");
+        if (has(i.people)) meta.push("<span>" + esc(i.people) + "</span>");
+        return '<article class="arc-item" data-type="' + esc(i.type) + '">' +
+          '<div class="arc-top">' +
+            '<time class="arc-date">' + showDate(i.date) + "</time>" +
+            '<span class="arc-type type-' + esc(i.type) + '">' + esc(archiveTypeLabel(i.type)) + "</span>" +
+            (has(i.tag) ? '<span class="arc-tag">' + esc(i.tag) + "</span>" : "") +
+            (i.tbd ? tbdBadge() : "") +
+          "</div>" +
+          "<h3>" + esc(i.title) + "</h3>" +
+          (has(i.summary) ? "<p>" + esc(i.summary) + "</p>" : "") +
+          (meta.length ? '<div class="arc-meta">' + meta.join("") + "</div>" : "") +
+          linkHtml +
+        "</article>";
+      }).join("") +
+    "</div>" +
+    '<p class="arc-empty" id="arcEmpty" hidden>' + esc(A.emptyText || "해당하는 기록이 아직 없습니다.") + "</p>" +
+  "</div>";
+}
+function setArchiveFilter(filter) {
+  $$(".arc-tab").forEach((b) => {
+    const on = b.dataset.filter === filter;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
   });
-})();
-
-/* ── 신청서: 쓰던 내용은 이 기기에만 남김(sessionStorage) ────── */
-(function(){
-  const form = document.getElementById('applyForm');
-  const panel = document.getElementById('donePanel');
-  const doneText = document.getElementById('doneText');
-  const again = document.getElementById('againBtn');
-  const fields = [...form.querySelectorAll('input[type=text],input[type=tel],input[type=email],textarea,select')];
-
-  const KEY = 'tongil-apply-draft';
-  try{
-    const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
-    if (saved) fields.forEach(f => { if (saved[f.name] != null) f.value = saved[f.name]; });
-  }catch(e){}
-
-  form.addEventListener('input', () => {
-    const draft = {};
-    fields.forEach(f => draft[f.name || f.id] = f.value);
-    try{ sessionStorage.setItem(KEY, JSON.stringify(draft)); }catch(e){}
+  let shown = 0;
+  $$("#arcGrid .arc-item").forEach((el) => {
+    const ok = filter === "all" || el.dataset.type === filter;
+    el.hidden = !ok;
+    if (ok) shown++;
   });
+  const empty = document.getElementById("arcEmpty");
+  if (empty) empty.hidden = shown !== 0;
+}
 
-  form.addEventListener('submit', e => {
+/* ── 설문 ────────────────────────────────────────────────────── */
+function renderSurvey() {
+  const sec = document.getElementById("survey");
+  const S = SITE_DATA.survey;
+  if (!sec) return;
+  if (!S || !S.items || !S.items.length) { sec.hidden = true; return; }
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(S.kicker) + "</div>" +
+      "<h2>" + esc(S.title) + "</h2>" +
+      (has(S.lead) ? "<p>" + esc(S.lead) + "</p>" : "") +
+    "</div>" +
+    '<div class="grid" style="gap:12px">' +
+      S.items.map((s) => {
+        const right = has(s.href)
+          ? '<a class="btn line" href="' + esc(s.href) + '" target="_blank" rel="noopener" style="flex:none">참여</a>'
+          : (has(s.state) ? '<span class="state done">' + esc(s.state) + "</span>" : tbdSpan("링크 확인 필요"));
+        return '<div class="survey">' +
+          '<div class="body"><h3>' + esc(s.title) + (s.tbd ? " " + tbdBadge() : "") + "</h3><p>" + esc(s.desc) + "</p></div>" +
+          right +
+        "</div>";
+      }).join("") +
+    "</div>" +
+  "</div>";
+}
+
+/* ── 참여 신청: 폼 + 신청서 내려받기 + mailto 접수 ────────────── */
+function mailtoHref() {
+  const email = has(SITE_DATA.site.email) ? String(SITE_DATA.site.email).trim() : "";
+  const val = (id) => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+  const prog = val("f-program");
+  const audId = val("f-audience");
+  const cards = (SITE_DATA.audience && SITE_DATA.audience.cards) || [];
+  const audCard = cards.find((c) => c.id === audId);
+  const aud = audCard ? audCard.title : "";
+  const agreeEl = document.getElementById("f-agree");
+  const subject = "[홈페이지 신청] " + (prog || "프로그램·자료 신청");
+  const body = [
+    "사업단 홈페이지에서 신청서를 보냅니다.",
+    "",
+    "· 신청 프로그램: " + (prog || "(미선택)"),
+    "· 신청자 유형: " + (aud || "(미선택)"),
+    "· 이름: " + val("f-name"),
+    "· 소속: " + val("f-org"),
+    "· 연락처: " + val("f-phone"),
+    "· 전자우편: " + val("f-mail"),
+    "",
+    "· 묻고 싶은 것: " + (val("f-ask") || "(없음)"),
+    "· 개인정보 수집·이용 동의: " + (agreeEl && agreeEl.checked ? "예" : "아니오")
+  ].join("\n");
+  return "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+}
+function updateMailto() {
+  const btn = document.getElementById("mailtoBtn");
+  const pbtn = document.getElementById("panelMail");
+  if (!btn) return;
+  const href = mailtoHref();
+  btn.setAttribute("href", href);
+  if (pbtn) pbtn.setAttribute("href", href);
+}
+function renderApply() {
+  const sec = document.getElementById("apply");
+  const A = SITE_DATA.apply;
+  if (!sec) return;
+  if (!A) { sec.hidden = true; return; }
+  const programs = (SITE_DATA.programs && SITE_DATA.programs.items) || [];
+  const cards = (SITE_DATA.audience && SITE_DATA.audience.cards) || [];
+  const progOpts = ['<option value="">— 신청할 프로그램을 고르세요 —</option>']
+    .concat(programs.map((p) => '<option value="' + esc(p.title) + '">' + esc(p.title) + "</option>"))
+    .concat((A.extraPrograms || []).map((t) => '<option value="' + esc(t) + '">' + esc(t) + "</option>"))
+    .join("");
+  const audOpts = ['<option value="">— 신청자 유형을 고르세요 —</option>']
+    .concat(cards.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.title) + "</option>"))
+    .join("");
+  const dlHtml = (A.forms || []).map((f) => {
+    const data = FORM_FILES[f.id];
+    if (!data) return "";
+    return '<a class="btn line" href="' + data + '" download="' + esc(f.filename || "application-form") + '">' + esc(f.label || "신청서 내려받기") + "</a>";
+  }).join("");
+
+  sec.innerHTML = '<div class="wrap">' +
+    '<div class="head">' +
+      '<div class="kicker">' + esc(A.kicker) + "</div>" +
+      "<h2>" + esc(A.title) + "</h2>" +
+      (has(A.lead) ? "<p>" + esc(A.lead) + "</p>" : "") +
+    "</div>" +
+    '<div class="apply-grid">' +
+      '<form class="form" id="applyForm" novalidate>' +
+        '<div class="field">' +
+          '<label for="f-program">신청할 프로그램 <span class="hint">필수</span></label>' +
+          '<select id="f-program" name="program">' + progOpts + "</select>" +
+        "</div>" +
+        '<div class="field">' +
+          '<label for="f-audience">신청자 유형 <span class="hint">선택</span></label>' +
+          '<select id="f-audience" name="audience">' + audOpts + "</select>" +
+        "</div>" +
+        '<div class="field">' +
+          '<label for="f-name">이름</label>' +
+          '<input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동">' +
+        "</div>" +
+        '<div class="field">' +
+          '<label for="f-org">소속 <span class="hint">학교명 또는 기관명</span></label>' +
+          '<input id="f-org" name="org" type="text" placeholder="○○초등학교">' +
+        "</div>" +
+        '<div class="field">' +
+          '<label for="f-phone">연락처</label>' +
+          '<input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000">' +
+        "</div>" +
+        '<div class="field">' +
+          '<label for="f-mail">전자 우편 <span class="hint">선택</span></label>' +
+          '<input id="f-mail" name="mail" type="email" inputmode="email" placeholder="name@school.kr">' +
+        "</div>" +
+        '<div class="field">' +
+          '<label for="f-ask">묻고 싶은 것 <span class="hint">선택</span></label>' +
+          '<textarea id="f-ask" name="ask" placeholder="일정이나 인원 등 궁금한 것을 적어 주세요."></textarea>' +
+        "</div>" +
+        '<label class="check">' +
+          '<input id="f-agree" type="checkbox">' +
+          "<span>" + esc(A.privacy) + "</span>" +
+        "</label>" +
+        '<button class="btn key submit" type="submit">' + esc(A.submitLabel || "신청서 확인하기") + "</button>" +
+        '<p class="note">' + esc(A.formNote || "") + "</p>" +
+      "</form>" +
+      '<aside class="apply-side">' +
+        '<div class="side-card">' +
+          "<h3>접수 · 회신 안내</h3>" +
+          '<p class="reply-main">' + esc(A.reply) + "</p>" +
+          "<p>" + esc(A.replySub) + "</p>" +
+        "</div>" +
+        '<div class="side-card">' +
+          "<h4>" + esc(A.formsHeading || "공문·결재용 신청서 내려받기") + "</h4>" +
+          "<p>" + esc(A.formsNote) + "</p>" +
+          '<div class="dl-list">' + dlHtml + "</div>" +
+          '<h4 style="margin-top:18px">' + esc(A.mailHeading || "메일로 접수하기") + "</h4>" +
+          "<p>" + esc(A.mailNote) + "</p>" +
+          '<a class="btn key mail-btn" id="mailtoBtn" href="mailto:">' + esc(A.mailLabel || "메일로 접수하기") + "</a>" +
+          '<p class="missing tbd" id="mailMissing" hidden>' + esc(A.mailMissing) + "</p>" +
+        "</div>" +
+      "</aside>" +
+    "</div>" +
+    '<div class="done-panel" id="donePanel" role="status" aria-live="polite">' +
+      '<span class="tick" aria-hidden="true"></span>' +
+      '<h3 id="doneTitle">' + esc(A.doneTitle) + "</h3>" +
+      '<p id="doneText">' + esc(A.doneText) + "</p>" +
+      '<div class="cta">' +
+        '<a class="btn key" id="panelMail" href="mailto:">' + esc(A.panelMailLabel || A.mailLabel || "메일로 접수하기") + "</a>" +
+        '<button class="btn line" type="button" id="againBtn">' + esc(A.againLabel || "다시 쓰기") + "</button>" +
+      "</div>" +
+    "</div>" +
+  "</div>";
+
+  const form = document.getElementById("applyForm");
+  const panel = document.getElementById("donePanel");
+  const doneTitle = document.getElementById("doneTitle");
+  const doneText = document.getElementById("doneText");
+  const again = document.getElementById("againBtn");
+  const panelMail = document.getElementById("panelMail");
+  const mailBtn = document.getElementById("mailtoBtn");
+  const mailMissing = document.getElementById("mailMissing");
+  if (!form || !panel) return;
+
+  const fields = $$("input[type=text],input[type=tel],input[type=email],textarea,select", form);
+  const KEY = "tongil-apply-draft-v2";
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    if (saved) fields.forEach((f) => { if (saved[f.id] != null) f.value = saved[f.id]; });
+  } catch (e) {}
+  const saveDraft = () => {
+    const d = {};
+    fields.forEach((f) => { d[f.id] = f.value; });
+    try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+  };
+  form.addEventListener("input", () => { saveDraft(); updateMailto(); });
+  form.addEventListener("change", () => { saveDraft(); updateMailto(); });
+
+  const showPanel = (title, text, ok) => {
+    doneTitle.textContent = title;
+    doneText.textContent = text;
+    panel.classList.add("show");
+    panel.classList.toggle("error", !ok);
+    if (panelMail) panelMail.hidden = !ok;
+    panel.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById('f-name').value.trim();
-    const org  = document.getElementById('f-org').value.trim();
-    const tel  = document.getElementById('f-phone').value.trim();
-    const agree = document.getElementById('f-agree').checked;
-
-    if (!name || !org || !tel){ doneText.textContent = '이름, 소속, 연락처를 빠짐없이 적어 주세요.'; panel.classList.add('show'); panel.scrollIntoView({behavior:'smooth', block:'center'}); return; }
-    if (!agree){ doneText.textContent = '개인정보 수집·이용에 동의해 주셔야 신청이 됩니다.'; panel.classList.add('show'); panel.scrollIntoView({behavior:'smooth', block:'center'}); return; }
-
-    doneText.textContent = org + ' ' + name + ' 선생님, 확인 후 연락드리겠습니다.';
-    form.style.display = 'none';
-    panel.classList.add('show');
-    panel.scrollIntoView({behavior:'smooth', block:'center'});
+    const prog = document.getElementById("f-program").value.trim();
+    const name = document.getElementById("f-name").value.trim();
+    const org = document.getElementById("f-org").value.trim();
+    const tel = document.getElementById("f-phone").value.trim();
+    const agree = document.getElementById("f-agree").checked;
+    if (!prog) { showPanel("프로그램을 골라 주세요", "‘신청할 프로그램’을 먼저 골라 주세요.", false); return; }
+    if (!name || !org || !tel) { showPanel("빠진 칸이 있습니다", "이름, 소속, 연락처를 빠짐없이 적어 주세요.", false); return; }
+    if (!agree) { showPanel("동의가 필요합니다", "개인정보 수집·이용에 동의해 주셔야 신청할 수 있습니다.", false); return; }
+    updateMailto();
+    showPanel("신청서를 확인했습니다", org + " " + name + " 님, ‘메일 앱으로 접수하기’를 눌러 발송해 주세요. " + (A.reply || ""), true);
   });
 
-  again.addEventListener('click', () => {
-    panel.classList.remove('show');
-    form.style.display = '';
-    form.scrollIntoView({behavior:'smooth', block:'start'});
+  again.addEventListener("click", () => {
+    panel.classList.remove("show");
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
   });
-})();
+
+  const checkMail = (e) => {
+    updateMailto();
+    if (!has(SITE_DATA.site.email)) {
+      e.preventDefault();
+      if (mailMissing) {
+        mailMissing.hidden = false;
+        mailMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+  };
+  if (mailBtn) mailBtn.addEventListener("click", checkMail);
+  if (panelMail) panelMail.addEventListener("click", checkMail);
+
+  updateMailto();
+}
+
+/* ── 상단 바 · 바닥글 ────────────────────────────────────────── */
+function renderTop() {
+  const brand = $(".brand");
+  if (brand) brand.innerHTML = '<span class="mark" aria-hidden="true"></span>' + esc(SITE_DATA.site.name || "통일교육 선도대학 사업단");
+  document.title = (SITE_DATA.site.name || "") + (has(SITE_DATA.site.org) ? " · " + SITE_DATA.site.org : "");
+  const nav = document.getElementById("nav");
+  if (!nav) return;
+  const items = (SITE_DATA.nav || []).filter((n) => {
+    const sec = document.getElementById(n.id);
+    return sec && !sec.hidden;
+  });
+  nav.innerHTML = items.map((n) => '<a href="#' + esc(n.id) + '">' + esc(n.label) + "</a>").join("");
+}
+function renderFooter() {
+  const f = document.getElementById("siteFooter");
+  if (!f) return;
+  const S = SITE_DATA.site;
+  const quickIds = ["programs", "archive", "survey", "apply"];
+  const quick = (SITE_DATA.nav || [])
+    .filter((n) => quickIds.indexOf(n.id) !== -1)
+    .filter((n) => { const sec = document.getElementById(n.id); return sec && !sec.hidden; })
+    .map((n) => '<li><a href="#' + esc(n.id) + '">' + esc(n.label) + "</a></li>").join("");
+  f.innerHTML = '<div class="wrap">' +
+    '<div class="cols">' +
+      "<div>" +
+        "<h4>" + esc(S.name) + "</h4>" +
+        "<ul>" +
+          "<li>단장 " + esc(S.director) + "</li>" +
+          "<li>" + esc(S.org) + "</li>" +
+          (has(S.updated) ? "<li>최근 수정 " + esc(S.updated) + "</li>" : "") +
+        "</ul>" +
+      "</div>" +
+      "<div>" +
+        "<h4>문의</h4>" +
+        "<ul>" +
+          "<li>전화 " + (has(S.phone) ? '<a href="tel:' + esc(String(S.phone).replace(/[^0-9+]/g, "")) + '">' + esc(S.phone) + "</a>" : tbdSpan("번호 입력")) + "</li>" +
+          "<li>전자우편 " + (has(S.email) ? '<a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>" : tbdSpan("주소 입력")) + "</li>" +
+          "<li>주소 " + (has(S.address) ? esc(S.address) : tbdSpan("주소 입력")) + "</li>" +
+        "</ul>" +
+      "</div>" +
+      "<div>" +
+        "<h4>바로 가기</h4>" +
+        "<ul>" + quick +
+          '<li><a href="https://github.com/forjihyung-a11y/cnuepeace/blob/main/README.md" target="_blank" rel="noopener">홈페이지 수정 안내 (연구원용)</a></li>' +
+        "</ul>" +
+      "</div>" +
+    "</div>" +
+    '<div class="bottom">' + esc(S.copyright) + "</div>" +
+  "</div>";
+}
+
+/* ── 첫 화면 ─────────────────────────────────────────────────── */
+function renderHero() {
+  const wrap = document.getElementById("heroWrap");
+  const H = SITE_DATA.hero;
+  if (!wrap || !H) return;
+  wrap.innerHTML =
+    '<span class="eyebrow">' + esc(H.eyebrow) + "</span>" +
+    "<h1>" + esc(H.title) + "<br>" + esc(H.titleSub) +
+      (has(H.subtitle) ? '<span class="thin">' + esc(H.subtitle) + "</span>" : "") +
+    "</h1>" +
+    '<p class="lead">' + esc(H.lead) + "</p>" +
+    '<div class="cta">' +
+      (H.ctas || []).map((c) => '<a class="btn ' + esc(c.style || "primary") + '" href="' + esc(c.href) + '">' + esc(c.label) + "</a>").join("") +
+      '<button class="btn ghost" type="button" data-print>' + esc(H.printLabel || "인쇄 · PDF 저장") + "</button>" +
+    "</div>";
+}
+
+/* ── 클릭 한 곳에서 처리 (인쇄 · 신청 채우기 · 아카이브 탭) ───── */
+function bindEvents() {
+  document.addEventListener("click", (e) => {
+    const printBtn = e.target.closest("[data-print]");
+    if (printBtn) { window.print(); return; }
+
+    const applyBtn = e.target.closest("[data-apply]");
+    if (applyBtn) {
+      const sel = document.getElementById("f-program");
+      if (sel) { sel.value = applyBtn.dataset.apply; updateMailto(); }
+      const sec = document.getElementById("apply");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const audBtn = e.target.closest("[data-audience]");
+    if (audBtn) {
+      const sel = document.getElementById("f-audience");
+      if (sel) { sel.value = audBtn.dataset.audience; updateMailto(); }
+      const sec = document.getElementById("apply");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const tab = e.target.closest(".arc-tab");
+    if (tab) { setArchiveFilter(tab.dataset.filter); return; }
+  });
+}
+
+/* ── 지금 보고 있는 섹션의 탭을 진하게 ────────────────────────── */
+function initSpy() {
+  const tabs = $$("#nav a");
+  if (!tabs.length) return;
+  const map = new Map(tabs.map((a) => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      tabs.forEach((a) => a.classList.remove("on"));
+      const t = map.get(en.target.id);
+      if (t) t.classList.add("on");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section[id]").forEach((s) => io.observe(s));
+  tabs[0].classList.add("on");
+}
+
+/* ── 시작 ────────────────────────────────────────────────────── */
+renderHero();
+renderAudience();
+renderAbout();
+renderGreeting();
+renderPrograms();
+renderMaterials();
+renderArchive();
+renderSurvey();
+renderApply();
+renderTop();
+renderFooter();
+bindEvents();
+initSpy();
 </script>
 </body>
 </html>
