@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>통일교육 선도대학 사업단</title>
+
+<!--
+════════════════════════════════════════════════════════════════
+  통일교육 선도대학 사업단 홈페이지 (초안 v1)
+════════════════════════════════════════════════════════════════
+  · 이 파일 하나에 구조(HTML)·디자인(CSS)·동작(JS)이 모두 들어 있습니다.
+    다른 도구(클로드, 키링 등)에 그대로 넘겨 고치기 쉽도록 외부 파일·외부
+    이미지·외부 스크립트를 하나도 쓰지 않았습니다. 파일만 복사하면 어디서든
+    그대로 열립니다.
+  · 고칠 때 보는 순서
+      1) 아래 :root 안의 색·글꼴 변수  → 사이트 전체 색이 바뀝니다
+      2) <main> 안의 <section id="...">  → 섹션 하나가 한 덩어리입니다
+         about(사업 소개) / greeting(단장 인사) / programs(프로그램)
+         vr(VR·영상) / news(소식) / survey(설문) / apply(신청)
+      3) 각 섹션의 <!-- 수정 --> 표시가 있는 곳 → 실제 값으로 바꾸세요
+  · 아직 비어 있는 값은 화면에서 점선 밑줄로 표시됩니다(.tbd).
+    실제 연락처·주소·링크를 받으면 그 부분만 바꾸면 됩니다.
+════════════════════════════════════════════════════════════════
+-->
+
+<meta name="theme-color" content="#12314f">
+<meta name="description" content="춘천교육대학교 통일교육 선도대학 사업단 — 평화·통일·민주시민 교육의 자료와 체험, 연수 신청을 한곳에서.">
+
+<style>
+/* ── 1. 색·글꼴 변수 ─────────────────────────────────────────── */
+:root{
+  --paper:#F3F6F9;      /* 바탕 */
+  --card:#FFFFFF;       /* 카드 */
+  --fill:#EDF1F6;       /* 카드 안에서 한 단 들어간 면 */
+  --ink:#121A22;        /* 본문 */
+  --quiet:#5B6672;      /* 설명·보조 */
+  --faint:#98A2AE;      /* 비어 있는 값 */
+  --key:#1E537F;        /* 주된 색(버튼·선택) */
+  --on-key:#FFFFFF;
+  --line:#DDE4EC;
+  --warm:#B06A3C;       /* 강조 한 점 */
+  --ok:#2E7D5B;
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow-sheet:0 8px 28px rgb(12 24 38 / .14);
+  --font:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-title:Pretendard,"Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0E1216; --card:#171C22; --fill:rgb(255 255 255 / .07);
+    --ink:#EEF2F6; --quiet:#AEB8C4; --faint:#7C8794;
+    --key:#5EA3DC; --on-key:#08131D; --line:#243039;
+    --warm:#D79A6C; --ok:#63C39B;
+  }
+}
+
+/* ── 2. 기본 ────────────────────────────────────────────────── */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--font); font-size:15px; line-height:1.65;
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+a{color:inherit; text-decoration:none}
+h1,h2,h3{font-family:var(--font-title); margin:0; letter-spacing:-.02em; line-height:1.25; text-wrap:balance}
+p{margin:0}
+ul{margin:0; padding:0; list-style:none}
+button{font:inherit; color:inherit; cursor:pointer}
+.wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+
+/* ── 3. 상단 바 ─────────────────────────────────────────────── */
+.top{
+  position:sticky; top:0; z-index:30;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.top .wrap{display:flex; align-items:center; gap:16px; height:58px}
+.brand{display:flex; align-items:center; gap:9px; font-weight:700; font-size:15px; white-space:nowrap}
+.brand .mark{
+  width:26px; height:26px; border-radius:9px; flex:none;
+  background:linear-gradient(150deg,#2A6FA6,#12314F);
+  display:grid; place-items:center;
+}
+.brand .mark::after{
+  content:""; width:12px; height:12px; border-radius:50%;
+  border:1.6px solid #fff; border-right-color:transparent; border-bottom-color:transparent;
+  transform:rotate(-45deg);
+}
+.tabs{
+  display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; min-width:0; margin-left:auto;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{
+  padding:7px 12px; border-radius:999px; font-size:13.5px; font-weight:600;
+  color:var(--quiet); white-space:nowrap;
+}
+.tabs a:hover{background:var(--fill); color:var(--ink)}
+.tabs a.on{background:var(--key); color:var(--on-key)}
+
+/* ── 4. 첫 화면 ─────────────────────────────────────────────── */
+.hero{
+  position:relative; overflow:hidden; color:#fff;
+  background:
+    radial-gradient(120% 90% at 85% 0%, #2E7FA8 0%, rgb(46 127 168 / 0) 55%),
+    radial-gradient(100% 80% at 10% 110%, #1B4B6E 0%, rgb(27 75 110 / 0) 60%),
+    linear-gradient(160deg,#12314F 0%,#0C2135 60%,#0A1B2B 100%);
+}
+.hero::after{ /* 눈발처럼 아주 옅은 점 */
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgb(255 255 255 / .5) 1px, transparent 1px);
+  background-size:34px 34px;
+  mask-image:linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .25) 60%, transparent 100%);
+}
+.hero .wrap{position:relative; z-index:1; padding-top:64px; padding-bottom:64px}
+.eyebrow{
+  display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.04em;
+  color:rgb(255 255 255 / .78); padding:5px 11px; border-radius:999px;
+  background:rgb(255 255 255 / .12);
+}
+.hero h1{
+  margin:18px 0 14px; font-size:clamp(30px,7vw,50px); font-weight:800; letter-spacing:-.035em;
+}
+.hero h1 .thin{display:block; font-weight:400; font-size:.52em; letter-spacing:-.01em; color:rgb(255 255 255 / .72); margin-top:10px}
+.hero .lead{max-width:34em; color:rgb(255 255 255 / .84); font-size:16px}
+.cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:46px; padding:0 20px; border:0; border-radius:999px;
+  font-size:15px; font-weight:700; transition:transform .12s ease-out, opacity .15s ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:#fff; color:#12314F}
+.btn.ghost{background:rgb(255 255 255 / .14); color:#fff}
+.btn.key{background:var(--key); color:var(--on-key)}
+.btn.line{background:var(--fill); color:var(--ink)}
+
+/* ── 5. 섹션 ────────────────────────────────────────────────── */
+main{display:block}
+section{padding:56px 0}
+section+section{border-top:1px solid var(--line)}
+.head{margin-bottom:26px}
+.head .kicker{font-size:12.5px; font-weight:700; color:var(--key); letter-spacing:.02em}
+.head h2{font-size:clamp(22px,4.4vw,30px); font-weight:800; margin-top:6px}
+.head p{color:var(--quiet); margin-top:10px; max-width:38em; font-size:14.5px}
+
+.grid{display:grid; gap:14px}
+@media (min-width:720px){ .grid.two{grid-template-columns:1fr 1fr} .grid.four{grid-template-columns:1fr 1fr} }
+@media (min-width:1000px){ .grid.four{grid-template-columns:repeat(4,1fr)} }
+
+.card{background:var(--card); border-radius:var(--radius); padding:22px}
+.card h3{font-size:16.5px; font-weight:700}
+.card p{color:var(--quiet); font-size:14px; margin-top:8px}
+.num{
+  display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px;
+  background:var(--fill); color:var(--key); font-size:13px; font-weight:800; margin-bottom:12px;
+}
+
+/* 소개 */
+.about-lead{font-size:clamp(17px,2.6vw,21px); font-weight:600; line-height:1.6; max-width:34em}
+.about-lead em{font-style:normal; color:var(--key)}
+
+/* 인사 */
+.greeting{background:var(--card); border-radius:var(--radius); padding:clamp(22px,4vw,38px)}
+.greeting blockquote{
+  margin:0; font-size:clamp(17px,2.8vw,22px); line-height:1.7; font-weight:600; letter-spacing:-.02em;
+  padding-left:18px; border-left:3px solid var(--warm);
+}
+.greeting .who{display:flex; align-items:center; gap:12px; margin-top:24px; flex-wrap:wrap}
+.greeting .who .name{font-weight:700}
+.greeting .who .role{color:var(--quiet); font-size:13.5px}
+
+/* 프로그램 */
+.prog{background:var(--card); border-radius:var(--radius); padding:20px 22px; display:flex; gap:16px; align-items:flex-start}
+.prog .body{min-width:0; flex:1}
+.prog .kind{
+  display:inline-block; font-size:12px; font-weight:700; color:var(--key);
+  background:var(--fill); padding:3px 9px; border-radius:999px; margin-bottom:8px;
+}
+.prog h3{font-size:16px; font-weight:700}
+.prog .meta{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; color:var(--quiet); font-size:13.5px}
+.prog .go{
+  flex:none; align-self:center; min-height:40px; padding:0 16px; border-radius:999px;
+  background:var(--fill); border:0; font-size:13.5px; font-weight:700;
+}
+.prog .go:active{transform:scale(.97)}
+@media (max-width:560px){ .prog{flex-direction:column; gap:12px} .prog .go{align-self:flex-start} }
+
+/* VR */
+.vr-card{position:relative; overflow:hidden; background:var(--card); border-radius:var(--radius); padding:0}
+.vr-card .thumb{
+  height:132px; display:grid; place-items:center; color:#fff;
+  background:linear-gradient(150deg,#1B4B6E,#12314F);
+  position:relative;
+}
+.vr-card .thumb::after{
+  content:""; position:absolute; inset:0;
+  background-image:radial-gradient(rgb(255 255 255 / .22) 1px, transparent 1px);
+  background-size:26px 26px;
+}
+.vr-card .play{
+  position:relative; z-index:1; width:44px; height:44px; border-radius:50%;
+  background:rgb(255 255 255 / .16); display:grid; place-items:center;
+  border:1px solid rgb(255 255 255 / .35);
+}
+.vr-card .play::after{
+  content:""; width:0; height:0; margin-left:3px;
+  border-left:11px solid #fff; border-top:7px solid transparent; border-bottom:7px solid transparent;
+}
+.vr-card .txt{padding:16px 18px 20px}
+.vr-card h3{font-size:15.5px; font-weight:700}
+.vr-card p{color:var(--quiet); font-size:13.5px; margin-top:6px}
+
+/* 소식 */
+.news{background:var(--card); border-radius:var(--radius); overflow:hidden}
+.news li+li{border-top:1px solid var(--line)}
+.news a{display:flex; gap:16px; padding:16px 22px; align-items:baseline}
+.news .date{flex:none; width:76px; color:var(--quiet); font-size:13px; font-variant-numeric:tabular-nums}
+.news .t{font-size:14.5px; font-weight:600}
+.news .tag{display:inline-block; margin-left:8px; font-size:12px; font-weight:700; color:var(--warm)}
+
+/* 설문 */
+.survey{display:flex; gap:16px; align-items:flex-start; background:var(--card); border-radius:var(--radius); padding:20px 22px}
+.survey .body{flex:1; min-width:0}
+.survey h3{font-size:15.5px; font-weight:700}
+.survey p{color:var(--quiet); font-size:13.5px; margin-top:6px}
+.survey .state{
+  flex:none; font-size:12.5px; font-weight:700; color:var(--ok);
+  background:color-mix(in srgb, var(--ok) 12%, transparent); padding:4px 10px; border-radius:999px;
+}
+.survey .state.done{color:var(--quiet); background:var(--fill)}
+
+/* 신청 폼 */
+.form{background:var(--card); border-radius:var(--radius); padding:clamp(20px,4vw,30px)}
+.field{margin-bottom:16px}
+.field label{display:block; font-size:13.5px; font-weight:700; margin-bottom:7px}
+.field .hint{font-weight:400; color:var(--quiet); font-size:12.5px; margin-left:6px}
+.field input,.field select,.field textarea{
+  width:100%; min-height:46px; padding:11px 14px; border:0; border-radius:var(--radius-sm);
+  background:var(--fill); color:var(--ink); font:inherit; font-size:15px;
+  appearance:none; -webkit-appearance:none;
+}
+.field textarea{min-height:96px; resize:vertical; line-height:1.6}
+.field select{
+  background-image:linear-gradient(45deg,transparent 50%,var(--quiet) 50%),linear-gradient(135deg,var(--quiet) 50%,transparent 50%);
+  background-position:calc(100% - 19px) 21px, calc(100% - 14px) 21px;
+  background-size:5px 5px, 5px 5px; background-repeat:no-repeat;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:2px solid var(--key); outline-offset:1px;
+}
+.check{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--quiet); margin-bottom:22px}
+.check input{
+  appearance:none; -webkit-appearance:none; flex:none; width:22px; height:22px; margin:1px 0 0;
+  border:1.5px solid var(--quiet); border-radius:7px; background:transparent; position:relative;
+}
+.check input:checked{background:var(--key); border-color:var(--key)}
+.check input:checked::after{
+  content:""; position:absolute; inset:0; margin:auto; width:11px; height:6px;
+  border-left:2px solid var(--on-key); border-bottom:2px solid var(--on-key);
+  transform:rotate(-45deg) translate(1px,-2px);
+}
+.form .submit{width:100%; min-height:52px; font-size:16px}
+.form .note{margin-top:14px; color:var(--quiet); font-size:12.5px}
+
+/* 접수 완료 */
+.done-panel{
+  display:none; background:var(--card); border-radius:var(--radius); padding:26px;
+}
+.done-panel.show{display:block}
+.done-panel .tick{
+  width:44px; height:44px; border-radius:50%; background:color-mix(in srgb, var(--ok) 14%, transparent);
+  display:grid; place-items:center; margin-bottom:16px;
+}
+.done-panel .tick::after{
+  content:""; width:16px; height:8px; border-left:2.5px solid var(--ok); border-bottom:2.5px solid var(--ok);
+  transform:rotate(-45deg) translate(1px,-2px);
+}
+.done-panel h3{font-size:18px; font-weight:800}
+.done-panel p{color:var(--quiet); font-size:14px; margin-top:8px}
+
+/* 아직 확정되지 않은 값 */
+.tbd{border-bottom:1.5px dashed var(--faint); color:var(--faint)}
+
+/* ── 6. 바닥 ────────────────────────────────────────────────── */
+footer{
+  background:var(--card); border-top:1px solid var(--line);
+  padding:34px 0 calc(40px + env(safe-area-inset-bottom));
+  font-size:13.5px; color:var(--quiet);
+}
+footer .cols{display:flex; flex-wrap:wrap; gap:28px 56px}
+footer h4{margin:0 0 8px; font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:.02em}
+footer li{margin:3px 0}
+footer .bottom{margin-top:26px; padding-top:18px; border-top:1px solid var(--line); font-size:12.5px; color:var(--faint)}
+
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none !important} }
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>통일교육 선도대학 사업단</a>
+    <nav class="tabs" aria-label="차례">
+      <a href="#about">사업 소개</a>
+      <a href="#greeting">단장 인사</a>
+      <a href="#programs">프로그램</a>
+      <a href="#materials">자료 나눔</a>
+      <a href="#vr">VR·영상</a>
+      <a href="#news">소식</a>
+      <a href="#survey">설문</a>
+      <a href="#apply">신청</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══ 첫 화면 ═════════════════════════════════════════════ -->
+  <section class="hero" aria-label="소개">
+    <div class="wrap">
+      <span class="eyebrow">춘천교육대학교 · 통일교육 선도대학 사업단</span>
+      <h1>
+        교실에서 만든 평화·통일 교육,<br>이제 학교 밖으로
+        <span class="thin">3·4년차 확산 사업 — 자료와 프로그램을 함께 쓰도록 나눕니다</span>
+      </h1>
+      <p class="lead">
+        사업단은 지난 2년 동안 만든 교육과정·연수·디지털 체험 콘텐츠를
+        다른 학교와 교육기관에 열어 드립니다. 통일교육에 관심 있는
+        시민·지자체·공공기관도 같은 자료를 가져가 쓸 수 있습니다.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#apply">자료 요청·프로그램 신청</a>
+        <a class="btn ghost" href="#vr">VR 체험 둘러보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 사업 소개 ═══════════════════════════════════════════ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">사업 소개</div>
+        <h2>통일교육의 오늘을 만드는 네 가지 일</h2>
+      </div>
+
+      <p class="about-lead">
+        통일교육은 북을 아는 일이기 전에, <em>서로 다른 사람이 함께 살아가는 법</em>을 배우는
+        일이라고 생각합니다. 사업단은 그 배움이 교실에서 실제로 일어나도록
+        교육과정·연수·체험·네트워크를 함께 만듭니다.
+      </p>
+
+      <div class="grid four" style="margin-top:30px">
+        <div class="card">
+          <span class="num">1</span>
+          <h3>교육과정 개발</h3>
+          <p>평화·통일·민주시민 교육을 담은 수업 자료와 교육과정을 개발합니다.</p>
+        </div>
+        <div class="card">
+          <span class="num">2</span>
+          <h3>교사 연수</h3>
+          <p>현장 교사와 예비 교사를 위한 연수와 워크숍을 운영합니다.</p>
+        </div>
+        <div class="card">
+          <span class="num">3</span>
+          <h3>디지털 체험</h3>
+          <p>VR·영상으로 접하기 어려운 현장을 교실 안으로 가져옵니다.</p>
+        </div>
+        <div class="card">
+          <span class="num">4</span>
+          <h3>지역 협력</h3>
+          <p>학교·기관·지역사회와 함께하는 통일교육 네트워크를 만듭니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 단장 인사 ═══════════════════════════════════════════ -->
+  <section id="greeting">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">단장 인사</div>
+        <h2>인사말</h2>
+      </div>
+      <!-- 수정: 아래 인사말은 초안입니다. 단장님 문장으로 바꿔 주세요. -->
+      <div class="greeting">
+        <blockquote>
+          통일은 어느 날 갑자기 오는 것이 아니라, 오늘 교실에서 다른 사람의 이야기를
+          끝까지 들어 주는 아이들 안에서 조금씩 자랍니다. 사업단은 그 자라남을
+          돕는 자료와 사람을 만들겠습니다.
+        </blockquote>
+        <div class="who">
+          <span class="name">최윤정</span>
+          <span class="role">통일교육 선도대학 춘천교대 사업단 단장</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 프로그램 ═══════════════════════════════════════════ -->
+  <section id="programs">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">프로그램</div>
+        <h2>지금 신청할 수 있는 것</h2>
+        <p>대상과 일정을 보고 바로 신청하실 수 있습니다. 학교 단위 신청도 받습니다.</p>
+      </div>
+
+      <div class="grid" style="gap:12px">
+        <!-- 수정: 기간·대상은 실제 일정으로 바꿔 주세요 -->
+        <div class="prog">
+          <div class="body">
+            <span class="kind">교사 연수</span>
+            <h3>평화·통일 교육 교사 연수 (기본 과정)</h3>
+            <div class="meta">
+              <span>대상 초·중등 교사</span><span class="tbd">일정 입력</span><span>정원 <span class="tbd">00</span>명</span>
+            </div>
+          </div>
+          <button class="go" type="button" data-apply="평화·통일 교육 교사 연수 (기본 과정)">신청</button>
+        </div>
+
+        <div class="prog">
+          <div class="body">
+            <span class="kind">수업 자료</span>
+            <h3>민주시민교육 수업 자료 배포</h3>
+            <div class="meta">
+              <span>대상 초·중·고</span><span>내려받기 무료</span>
+            </div>
+          </div>
+          <button class="go" type="button" data-apply="민주시민교육 수업 자료 배포">받기</button>
+        </div>
+
+        <div class="prog">
+          <div class="body">
+            <span class="kind">학생 프로그램</span>
+            <h3>찾아가는 평화·통일 교실</h3>
+            <div class="meta">
+              <span>대상 초·중·고 학급</span><span class="tbd">일정 입력</span><span>학교 단위 신청</span>
+            </div>
+          </div>
+          <button class="go" type="button" data-apply="찾아가는 평화·통일 교실">신청</button>
+        </div>
+
+        <div class="prog">
+          <div class="body">
+            <span class="kind">연수</span>
+            <h3>예비 교사를 위한 통일교육 워크숍</h3>
+            <div class="meta">
+              <span>대상 교육대학 재학생</span><span class="tbd">일정 입력</span>
+            </div>
+          </div>
+          <button class="go" type="button" data-apply="예비 교사를 위한 통일교육 워크숍">신청</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 자료 나눔 ⓐ═══════════════════════════════════════ -->
+  <section id="materials">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">자료 나눔</div>
+        <h2>가져가서 바로 쓰실 수 있는 것</h2>
+        <p>다른 학교와 기관이 다시 쓰실 수 있도록 지난 2년의 결과물을 열어 둡니다. 내려받기 주소는 준비되는 대로 이 자리에 연결합니다.</p>
+      </div>
+
+      <div class="grid four" style="gap:12px">
+        <!-- 수정: 내려받기 주소가 생기면 <span class="tbd"> 아래를 <a href="파일주소">내려받기</a>로 바꿔 주세요. -->
+        <div class="card">
+          <span class="num">1</span>
+          <h3>수업 자료실</h3>
+          <p>평화·통일·민주시민 교육 수업 지도안과 활동지. 학년대별로 묶어 두었습니다.</p>
+          <p><span class="tbd">내려받기 주소 입력</span></p>
+        </div>
+        <div class="card">
+          <span class="num">2</span>
+          <h3>연수 교재</h3>
+          <p>교사 연수와 예비 교사 워크숍에 쓴 교재와 강의 자료입니다.</p>
+          <p><span class="tbd">내려받기 주소 입력</span></p>
+        </div>
+        <div class="card">
+          <span class="num">3</span>
+          <h3>VR·영상 자료</h3>
+          <p>수업에 바로 틀 수 있는 360도 현장과 영상 파일입니다.</p>
+          <p><a href="#vr">VR·영상 보기</a></p>
+        </div>
+        <div class="card">
+          <span class="num">4</span>
+          <h3>프로그램 공유</h3>
+          <p>찾아가는 교실·연수 같은 프로그램을 다른 기관이 함께 열 수 있도록 운영 안내를 드립니다.</p>
+          <p><a href="#apply">운영 문의하기</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ VR·영상 체험 ══════════════════════════════════════ -->
+  <section id="vr">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">VR · 영상</div>
+        <h2>교실에서 걸어 들어가는 현장</h2>
+        <p>머리카락 한 올까지 재현한 360도 현장과 수업에 바로 틀 수 있는 영상 자료입니다.</p>
+      </div>
+
+      <div class="grid four">
+        <!-- 수정: 실제 체험 링크가 생기면 카드에 <a>를 걸어 주세요 -->
+        <div class="vr-card">
+          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
+          <div class="txt"><h3>평화의 길 VR</h3><p>판문점과 비무장지대를 360도로 걷습니다.</p></div>
+        </div>
+        <div class="vr-card">
+          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
+          <div class="txt"><h3>통일 미래 교실 VR</h3><p>2030년의 교실을 학생들이 직접 상상해 봅니다.</p></div>
+        </div>
+        <div class="vr-card">
+          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
+          <div class="txt"><h3>민주시민 토론 VR</h3><p>엇갈리는 입장에 서서 토론해 보는 체험.</p></div>
+        </div>
+        <div class="vr-card">
+          <div class="thumb"><span class="play" aria-hidden="true"></span></div>
+          <div class="txt"><h3>수업용 영상 자료</h3><p>5분 내외로 수업에 바로 쓰는 영상 모음.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 소식 ═══════════════════════════════════════════════ -->
+  <section id="news">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">소식</div>
+        <h2>사업단 소식과 자료</h2>
+      </div>
+      <!-- 수정: 실제 소식으로 바꿔 주세요 -->
+      <div class="news">
+        <ul>
+          <li><a href="#news"><span class="date">2026.12.18</span><span class="t">사업단 홈페이지를 열었습니다.</span></li>
+          <li><a href="#news"><span class="date">2026.12.12</span><span class="t">평화·통일 교육 교사 연수 참가자를 모집합니다. <span class="tag">모집 중</span></span></a></li>
+          <li><a href="#news"><span class="date">2026.12.05</span><span class="t">민주시민교육 수업 자료집 1권을 배포했습니다.</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 설문·조사 ══════════════════════════════════════════ -->
+  <section id="survey">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">설문 · 조사</div>
+        <h2>의견을 들려주세요</h2>
+        <p>사업단의 다음 자료와 연수를 정하는 데 그대로 쓰입니다. 3분이면 끝납니다.</p>
+      </div>
+      <div class="grid" style="gap:12px">
+        <!-- 수정: 실제 설문 주소(구글폼 등)를 href에 넣어 주세요 -->
+        <div class="survey">
+          <div class="body">
+            <h3>교사 통일교육 실태 조사</h3>
+            <p>수업에서 통일교육을 다루며 겪는 어려움을 듣습니다.</p>
+          </div>
+          <a class="btn line" href="#survey" style="flex:none">참여</a>
+        </div>
+        <div class="survey">
+          <div class="body">
+            <h3>학생 평화 감수성 조사</h3>
+            <p>학생들이 평화를 어떻게 느끼고 생각하는지 묻습니다.</p>
+          </div>
+          <a class="btn line" href="#survey" style="flex:none">참여</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 신청 ═══════════════════════════════════════════════ -->
+  <section id="apply">
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">참여 신청</div>
+        <h2>신청서 쓰기</h2>
+        <p>연수·프로그램·자료를 신청하실 수 있습니다. 담당자가 확인한 뒤 연락드립니다.</p>
+      </div>
+
+      <form class="form" id="applyForm" novalidate>
+        <div class="field">
+          <label for="f-program">신청할 프로그램</label>
+          <select id="f-program" name="program">
+            <option>평화·통일 교육 교사 연수 (기본 과정)</option>
+            <option>민주시민교육 수업 자료 배포</option>
+            <option>찾아가는 평화·통일 교실</option>
+            <option>예비 교사를 위한 통일교육 워크숍</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-name">이름</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <label for="f-org">소속 <span class="hint">학교명 또는 기관명</span></label>
+          <input id="f-org" name="org" type="text" placeholder="○○초등학교">
+        </div>
+        <div class="field">
+          <label for="f-phone">연락처</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <label for="f-mail">전자 우편 <span class="hint">선택</span></label>
+          <input id="f-mail" name="mail" type="email" inputmode="email" placeholder="name@school.kr">
+        </div>
+        <div class="field">
+          <label for="f-ask">묻고 싶은 것 <span class="hint">선택</span></label>
+          <textarea id="f-ask" name="ask" placeholder="일정이나 인원 등 궁금한 것을 적어 주세요."></textarea>
+        </div>
+        <label class="check">
+          <input id="f-agree" type="checkbox">
+          <span>개인정보 수집·이용에 동의합니다. (신청 확인과 안내 목적으로만 사용하며, 사업 종료 후 파기합니다.)</span>
+        </label>
+        <button class="btn key submit" type="submit">신청서 보내기</button>
+        <p class="note">※ 지금은 화면으로 신청서를 확인하는 단계입니다. 실제 접수는 사업단 전자우편으로 이어집니다.</p>
+      </form>
+
+      <div class="done-panel" id="donePanel" role="status" aria-live="polite">
+        <span class="tick" aria-hidden="true"></span>
+        <h3>신청서를 받았습니다</h3>
+        <p id="doneText">확인 후 연락드리겠습니다.</p>
+        <button class="btn line" type="button" id="againBtn" style="margin-top:18px">다시 쓰기</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>통일교육 선도대학 사업단</h4>
+        <ul>
+          <li>단장 최윤정</li>
+          <li>춘천교육대학교</li>
+        </ul>
+      </div>
+      <div>
+        <h4>문의</h4>
+        <ul>
+          <li>전화 <span class="tbd">번호 입력</span></li>
+          <li>전자우편 <span class="tbd">주소 입력</span></li>
+          <li>주소 <span class="tbd">주소 입력</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4>바로 가기</h4>
+        <ul>
+          <li><a href="#programs">프로그램 신청</a></li>
+          <li><a href="#vr">VR·영상 체험</a></li>
+          <li><a href="#survey">설문 참여</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">© 2026 통일교육 선도대학 춘천교대 사업단. 이 홈페이지는 초안이며 내용을 계속 고쳐 나갑니다.</div>
+  </div>
+</footer>
+
+<script>
+/* ── 차례 표시: 지금 보고 있는 섹션의 탭을 진하게 ────────────── */
+(function(){
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const map = new Map(tabs.map(a => [a.getAttribute('href').slice(1), a]));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      tabs.forEach(a => a.classList.remove('on'));
+      const t = map.get(e.target.id);
+      if (t) t.classList.add('on');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
+  if (tabs[0]) tabs[0].classList.add('on');
+})();
+
+/* ── 프로그램 카드의 신청 버튼 → 신청서의 프로그램 칸 채우기 ─── */
+(function(){
+  const sel = document.getElementById('f-program');
+  document.querySelectorAll('[data-apply]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const want = btn.dataset.apply;
+      [...sel.options].forEach(o => { if (o.text.trim() === want) sel.value = o.text; });
+      document.getElementById('apply').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+})();
+
+/* ── 신청서: 쓰던 내용은 이 기기에만 남김(sessionStorage) ────── */
+(function(){
+  const form = document.getElementById('applyForm');
+  const panel = document.getElementById('donePanel');
+  const doneText = document.getElementById('doneText');
+  const again = document.getElementById('againBtn');
+  const fields = [...form.querySelectorAll('input[type=text],input[type=tel],input[type=email],textarea,select')];
+
+  const KEY = 'tongil-apply-draft';
+  try{
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (saved) fields.forEach(f => { if (saved[f.name] != null) f.value = saved[f.name]; });
+  }catch(e){}
+
+  form.addEventListener('input', () => {
+    const draft = {};
+    fields.forEach(f => draft[f.name || f.id] = f.value);
+    try{ sessionStorage.setItem(KEY, JSON.stringify(draft)); }catch(e){}
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const org  = document.getElementById('f-org').value.trim();
+    const tel  = document.getElementById('f-phone').value.trim();
+    const agree = document.getElementById('f-agree').checked;
+
+    if (!name || !org || !tel){ doneText.textContent = '이름, 소속, 연락처를 빠짐없이 적어 주세요.'; panel.classList.add('show'); panel.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+    if (!agree){ doneText.textContent = '개인정보 수집·이용에 동의해 주셔야 신청이 됩니다.'; panel.classList.add('show'); panel.scrollIntoView({behavior:'smooth', block:'center'}); return; }
+
+    doneText.textContent = org + ' ' + name + ' 선생님, 확인 후 연락드리겠습니다.';
+    form.style.display = 'none';
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  again.addEventListener('click', () => {
+    panel.classList.remove('show');
+    form.style.display = '';
+    form.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+})();
+</script>
+</body>
+</html>
