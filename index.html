@@ -491,7 +491,7 @@ const SITE_DATA = {
     deputyDirector: "추병완",          // 부단장
     researcher: "한은영",              // 전임 연구원
     siteUrl: "https://peace.cnue.ac.kr/",
-    updated: "2026-12-18",       // 내용을 고친 날짜
+    updated: "2026-12-31",       // 내용을 고친 날짜
     phone: "",                   // 예: "033-260-0000"  ← 모르면 "" 그대로
     email: "",                   // 예: "uniedu@cnue.ac.kr" ← ‘메일로 접수하기’가 이 주소로 열립니다
     address: "",                 // 예: "강원특별자치도 춘천시 공지로 126"
@@ -608,7 +608,7 @@ const SITE_DATA = {
     en: {
       label: "ENGLISH",
       title: "About the Program",
-      text: "Chuncheon National University of Education (CNUE) is a national university selected for the Ministry of Unification's Unification Education Leading University program. We develop peace, unification and democratic-citizenship curricula, train pre-service and in-service teachers, publish the 'Unification Online Study Trip' as an open KOCW course, and work with schools, local governments and border-region institutions in Gangwon Province. This website keeps a running record of every event and video, and shares our models as open packages for other universities and institutions to adopt. For cooperation or to request materials, please use the application form or contact us by e-mail."
+      text: "Chuncheon National University of Education (CNUE) is a national university selected for the Ministry of Unification's Unification Education Leading University program. We develop peace, unification and democratic-citizenship curricula, train pre-service and in-service teachers, publish the 'Unification Online Study Trip' as an open online course (being moved to a new platform after KOCW's service ended on 30 December 2026), and work with schools, local governments and border-region institutions in Gangwon Province. This website keeps a running record of every event and video, and shares our models as open packages for other universities and institutions to adopt. For cooperation or to request materials, please use the application form or contact us by e-mail."
     }
   },
 
@@ -658,12 +658,11 @@ const SITE_DATA = {
     packages: [
       {
         no: "1", title: "통일온라인 학습여행",
-        summary: "화천·양구·인제와 미국·영국·프랑스·벨기에 등 10개 지역을 영상으로 걷는 KOCW 공개 강의입니다.",
+        summary: "화천·양구·인제와 미국·영국·프랑스·벨기에 등 10개 지역을 영상으로 걷는 온라인 현장체험학습입니다. KOCW(www.kocw.net)가 2026년 12월 30일부로 서비스 종료되어 새 플랫폼(온국민평생배움터·YouTube 등) 이관을 준비 중입니다.",
         forWho: "교대생·교사·일반 시민 누구나",
         howTo: "수업 전후 예습·복습 자료로 재생하거나, 지역 연수·현장 강의의 도입 영상으로 활용합니다.",
-        contact: "사업단 문의 · 강의 주소 확인 필요",
-        link: { label: "영상·VR 아카이브에서 보기", href: "#archive" },
-        tbd: true
+        contact: "사업단 문의 · 새 플랫폼 이관 준비 중",
+        link: { label: "영상·VR 아카이브에서 보기", href: "#archive" }
       },
       {
         no: "2", title: "나라사랑 캠페인 운영 키트",
@@ -711,6 +710,12 @@ const SITE_DATA = {
       { id: "notice", label: "공지" }
     ],
     items: [
+      {
+        type: "notice", date: "2026-12-30", tag: "온라인 학습여행",
+        title: "통일온라인 학습여행 — KOCW 서비스 종료, 새 플랫폼 이관 준비 중",
+        summary: "기존 영상이 올라가 있던 KOCW(www.kocw.net)가 2026년 12월 30일부로 서비스 종료되었습니다. 새 플랫폼(온국민평생배움터·YouTube 등)으로 이관을 준비 중이며, 아래 영상/VR 항목에 연결한 강원일보 기사로 그동안의 소식을 보실 수 있습니다.",
+        link: { label: "", href: "" }
+      },
       {
         type: "notice", date: "2026-12-18", tag: "공지",
         title: "사업단 홈페이지를 개편했습니다",
@@ -762,15 +767,15 @@ const SITE_DATA = {
       {
         type: "video", date: "", tag: "온라인 학습여행",
         title: "통일온라인 학습여행 — 화천·양구·인제 편",
-        summary: "접경 지역의 현장을 영상으로 걷는 KOCW 공개 강의입니다.",
-        link: { label: "KOCW 강의 링크 확인 필요", href: "" },
+        summary: "접경 지역의 현장을 영상으로 걷는 온라인 현장체험학습입니다. KOCW(www.kocw.net)가 2026년 12월 30일부로 서비스 종료되어 새 플랫폼(온국민평생배움터·YouTube 등) 이관을 준비 중입니다.",
+        link: { label: "강원일보 기사 보기 (2026.9.10)", href: "https://www.kwnews.co.kr/article/20260910501622" },
         tbd: true
       },
       {
         type: "video", date: "", tag: "온라인 학습여행",
         title: "통일온라인 학습여행 — 해외 편 (미국·영국·프랑스·벨기에 등 10개 지역)",
-        summary: "해외의 분단·화해·평화 현장을 영상으로 만납니다.",
-        link: { label: "KOCW 강의 링크 확인 필요", href: "" },
+        summary: "해외의 분단·화해·평화 현장을 영상으로 만나는 온라인 현장체험학습입니다. KOCW 서비스 종료(2026.12.30)로 새 플랫폼 이관을 준비 중입니다.",
+        link: { label: "강원일보 기사 보기 (2025.6.13)", href: "https://www.kwnews.co.kr/article/202506120042282" },
         tbd: true
       },
       {
@@ -1091,7 +1096,7 @@ function renderArchive() {
     '<div class="arc-grid" id="arcGrid">' +
       items.map((i) => {
         const linkHtml = (i.link && has(i.link.href))
-          ? '<a class="arc-link" href="' + esc(i.link.href) + '" target="_blank" rel="noopener">' + esc(i.link.label || "자세히 보기") + " ↗</a>"
+          ? '<a class="arc-link" href="' + esc(i.link.href) + '" target="_blank" rel="noopener noreferrer">' + esc(i.link.label || "자세히 보기") + " ↗</a>"
           : (i.link && has(i.link.label) ? '<span class="arc-link tbd">' + esc(i.link.label) + "</span>" : "");
         const meta = [];
         if (has(i.place)) meta.push("<span>" + esc(i.place) + "</span>");
