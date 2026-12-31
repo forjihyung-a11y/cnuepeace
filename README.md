@@ -1,6 +1,6 @@
 # 통일교육 선도대학 사업단 홈페이지 — 연구원용 수정 안내
 
-- 홈페이지 주소: <https://forjihyung-a11y.github.io/cnuepeace/>
+- 홈페이지 주소: <https://peace.cnue.ac.kr/>
 - 소스 저장소: <https://github.com/forjihyung-a11y/cnuepeace>
 - 파일은 `index.html`(홈페이지 한 장)과 `README.md`(이 안내) 두 개뿐입니다.
 - **홈페이지 내용은 모두 `index.html` 안의 `SITE_DATA` 한 곳에 모여 있습니다.**
@@ -22,7 +22,7 @@
 6. 오른쪽 위 초록색 **`Commit changes...`** 버튼을 누릅니다.
    - 커밋 메시지 예: `12월 20일 현장체험 기록 추가`
    - **`Commit changes`** 를 한 번 더 누르면 저장 끝입니다.
-7. **1~2분 뒤** <https://forjihyung-a11y.github.io/cnuepeace/> 를 새로고침해 확인합니다.
+7. **1~2분 뒤** <https://peace.cnue.ac.kr/> 를 새로고침해 확인합니다.
    (컴퓨터는 `Ctrl + Shift + R`, 아이폰 Safari는 아래로 당겨 새로고침)
 
 > 잘못 고쳐서 화면 일부가 안 보이면: GitHub 저장소의 **`Commits`** (또는 `History`) 에서
